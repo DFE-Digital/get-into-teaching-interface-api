@@ -12,7 +12,7 @@ RSpec.describe TeacherTrainingAdviser::Matchback do
   end
   let(:crm_client) { instance_double(CRM::Client) }
   let(:candidate_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::TeacherTrainingAdviser::Resource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeacherTrainingAdviser::Resource)
   end
 
   subject do

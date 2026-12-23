@@ -45,7 +45,7 @@ RSpec.describe "GET /api/privacy_policies/:id", type: :request do
 
       before do
         allow(privacy_policies_resource).to receive(:find)
-                                              .and_raise(CRM::Adapters::GetIntoTeaching::Resource::NotFoundError)
+                                              .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::NotFoundError)
         allow(CRM::Client).to receive(:new).and_return(crm_client)
       end
 
@@ -89,7 +89,7 @@ RSpec.describe "GET /api/privacy_policies/:id", type: :request do
 
       before do
         allow(privacy_policies_resource).to receive(:find)
-                                              .and_raise(CRM::Adapters::GetIntoTeaching::Resource::Error)
+                                              .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::Error)
         allow(CRM::Client).to receive(:new).and_return(crm_client)
       end
 
@@ -147,7 +147,7 @@ RSpec.describe "GET /api/privacy_policies/:id", type: :request do
           crm_client = instance_double(CRM::Client, privacy_policies: privacy_policies_resource)
 
           allow(privacy_policies_resource).to receive(:find)
-                                                .and_raise(CRM::Adapters::GetIntoTeaching::Resource::NotFoundError)
+                                                .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::NotFoundError)
           allow(CRM::Client).to receive(:new).and_return(crm_client)
         end
 

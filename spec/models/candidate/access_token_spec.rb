@@ -11,7 +11,7 @@ RSpec.describe Candidate::AccessToken do
   end
   let(:crm_client) { instance_double(CRM::Client) }
   let(:candidate_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::CandidatesResource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::CandidatesResource)
   end
 
   subject do

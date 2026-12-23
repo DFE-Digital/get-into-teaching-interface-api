@@ -36,7 +36,7 @@ RSpec.describe "POST /api/teacher_training_adviser/matchbacks", type: :request d
       )
     end
     let(:candidate_resource) do
-      instance_double(CRM::Adapters::GetIntoTeaching::Resources::TeacherTrainingAdviser::Resource)
+      instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeacherTrainingAdviser::Resource)
     end
     let(:crm_client) { instance_double(CRM::Client, teacher_training_adviser: candidate_resource) }
 

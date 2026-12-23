@@ -67,13 +67,13 @@ RSpec.describe "API::SchoolsExperience::Candidates", type: :request do
 
     describe "when the CRM is unavailable" do
       let(:schools_experience_resource) do
-        instance_double(CRM::Adapters::GetIntoTeaching::Resources::SchoolsExperienceResource)
+        instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::SchoolsExperienceResource)
       end
       let(:crm_client) { instance_double(CRM::Client, schools_experience: schools_experience_resource) }
 
       before do
         allow(schools_experience_resource).to receive(:create_candidate)
-                                              .and_raise(CRM::Adapters::GetIntoTeaching::Resource::Error)
+                                              .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::Error)
         allow(CRM::Client).to receive(:new).and_return(crm_client)
       end
 
@@ -103,7 +103,7 @@ RSpec.describe "API::SchoolsExperience::Candidates", type: :request do
 
       before do
         allow(schools_experience_resource).to receive(:find)
-                                              .and_raise(CRM::Adapters::GetIntoTeaching::Resource::NotFoundError)
+                                              .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::NotFoundError)
         allow(CRM::Client).to receive(:new).and_return(crm_client)
       end
 

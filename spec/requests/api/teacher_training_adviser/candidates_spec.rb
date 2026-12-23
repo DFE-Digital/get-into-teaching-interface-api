@@ -22,7 +22,7 @@ RSpec.describe "POST /api/teacher_training_adviser/candidates", type: :request d
     )
   end
   let(:candidate_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::TeacherTrainingAdviser::Resource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeacherTrainingAdviser::Resource)
   end
   let(:crm_client) { instance_double(CRM::Client, teacher_training_adviser: candidate_resource) }
 
@@ -58,7 +58,7 @@ RSpec.describe "POST /api/teacher_training_adviser/candidates", type: :request d
   describe "when the CRM is unavailable" do
     before do
       allow(candidate_resource).to receive(:create_candidate)
-                                    .and_raise(CRM::Adapters::GetIntoTeaching::Resource::Error)
+                                    .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::Error)
     end
 
     it "returns 503" do

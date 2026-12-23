@@ -54,7 +54,7 @@ RSpec.describe "GET /api/privacy_policies/latest", type: :request do
 
     before do
       allow(privacy_policies_resource).to receive(:find)
-        .and_raise(CRM::Adapters::GetIntoTeaching::Resource::NotFoundError)
+        .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::NotFoundError)
       allow(CRM::Client).to receive(:new).and_return(crm_client)
     end
 

@@ -5,7 +5,7 @@ RSpec.describe "API::Operations", type: :request do
   include APIHelper
 
   let(:operation_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::OperationResource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::OperationResource)
   end
 
   let(:crm_client) { instance_double(CRM::Client, operations: operation_resource) }

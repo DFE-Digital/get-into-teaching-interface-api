@@ -13,7 +13,7 @@ RSpec.describe TeachingEvents::Event do
   end
   let(:crm_client) { instance_double(CRM::Client) }
   let(:teaching_events_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::TeachingEventsResource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeachingEventsResource)
   end
 
   subject do

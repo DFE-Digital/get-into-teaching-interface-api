@@ -16,7 +16,7 @@ RSpec.describe "POST /api/mailing_list/members", type: :request do
   end
 
   let(:mailing_list_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::MailingListResource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::MailingListResource)
   end
 
   let(:crm_client) { instance_double(CRM::Client, mailing_list: mailing_list_resource) }
@@ -62,7 +62,7 @@ RSpec.describe "POST /api/mailing_list/members", type: :request do
   describe "when the CRM is unavailable" do
     before do
       allow(mailing_list_resource).to receive(:create_member)
-                                      .and_raise(CRM::Adapters::GetIntoTeaching::Resource::Error)
+                                      .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::Error)
     end
 
     it "returns 503" do

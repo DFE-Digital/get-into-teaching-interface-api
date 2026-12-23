@@ -12,7 +12,7 @@ RSpec.describe MailingList::ExchangeAccessToken do
   end
   let(:crm_client) { instance_double(CRM::Client) }
   let(:mailing_list_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::MailingListResource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::MailingListResource)
   end
 
   subject do
