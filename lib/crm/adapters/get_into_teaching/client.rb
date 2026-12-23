@@ -2,17 +2,17 @@ module CRM
   module Adapters
     module GetIntoTeaching
       class Client
-        attr_reader :base_url, :api_key
+        attr_reader :base_url, :api_token
 
-        def initialize(base_url: ENV["GET_INTO_TEACHING_BASE_URL"], api_key:)
+        def initialize(base_url: ENV["GET_INTO_TEACHING_BASE_URL"], api_token:)
           @base_url = base_url
-          @api_key = api_key
+          @api_token = api_token
         end
 
         def connection
           request = { params_encoder: Faraday::FlatParamsEncoder }
-          @connection ||= Faraday.new(base_url, request:) do |conn|
-            conn.request :authorization, :Bearer, api_key
+          @connection ||= Faraday.new(base_url, request:, ssl: { verify: false }) do |conn|
+            conn.request :authorization, :Bearer, api_token
             conn.request :json
             conn.response :json, content_type: "application/json"
             conn.headers["API-Version"] = "1.0"
