@@ -1,4 +1,10 @@
 shared: 
+  :features:
+    - id
+    - name
+    - active
+    - created_at
+    - updated_at
   :audits:
     - id
     - auditable_id
