@@ -11,7 +11,7 @@ class API::LookupItems::CountriesController < API::ApplicationController
   def crm_client
     @client ||= CRM::Client.new(
       adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_key: @current_api_token.crm_key,
+        api_token: @crm_token,
       )
     )
   end
