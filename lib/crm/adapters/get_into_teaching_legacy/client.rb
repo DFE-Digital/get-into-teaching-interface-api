@@ -5,7 +5,7 @@ module CRM
         attr_reader :base_url, :api_key
 
         def initialize(
-          base_url: Feature.find_by(name: "new_integration")&.active? ? ENV["GET_INTO_TEACHING_NEW_BASE_URL"] : ENV["GET_INTO_TEACHING_BASE_URL"],
+          base_url: ENV["GET_INTO_TEACHING_BASE_URL"],
           api_key:
         )
           @base_url = base_url
@@ -14,7 +14,7 @@ module CRM
 
         def connection
           request = { params_encoder: Faraday::FlatParamsEncoder }
-          @connection ||= Faraday.new(base_url, request:, ssl: { verify: false }) do |conn|
+          @connection ||= Faraday.new(base_url, request:) do |conn|
             conn.request :authorization, :Bearer, api_key
             conn.request :json
             conn.response :json, content_type: "application/json"

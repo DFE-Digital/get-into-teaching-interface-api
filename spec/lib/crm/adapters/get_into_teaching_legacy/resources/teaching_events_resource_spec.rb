@@ -5,7 +5,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::TeachingEventsRe
 
   subject(:resource) { described_class.new(client) }
 
-  describe "#all", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teaching_events/search" } do
+  describe "#all", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teaching_events/search" } do
     let(:params) { { typeIds: "222750012", startAfter: "2025-01-01" } }
 
     it "returns an array of TeachingEvents::Resource instances" do
@@ -32,7 +32,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::TeachingEventsRe
     end
   end
 
-  describe "#find", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teaching_events/find" } do
+  describe "#find", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teaching_events/find" } do
     let(:id) { "250930-get-into-teaching-north-event" }
 
     it "returns a single TeachingEvents::Resource instance" do
@@ -43,7 +43,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::TeachingEventsRe
     end
   end
 
-  describe "#create", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teaching_events/create" } do
+  describe "#create", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teaching_events/create" } do
     let(:body) do
       {
         typeId: 222_750_012,

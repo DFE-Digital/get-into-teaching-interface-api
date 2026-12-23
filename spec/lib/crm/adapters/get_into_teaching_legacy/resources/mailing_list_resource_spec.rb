@@ -4,7 +4,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::MailingListResou
   let(:client) { CRM::Adapters::GetIntoTeachingLegacy::Client.new(api_key: "test-api-key") }
   subject(:resource) { described_class.new(client) }
 
-  describe "#create_member", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/mailing_list/members" } do
+  describe "#create_member", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/mailing_list/members" } do
     let(:body) do
       {
         email: "johndoe@example.com",
@@ -27,7 +27,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::MailingListResou
     end
   end
 
-  describe "#exchange_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/mailing_list/exchange_access_token" } do
+  describe "#exchange_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/mailing_list/exchange_access_token" } do
     let(:token) { "abc123" }
     let(:body) do
       {

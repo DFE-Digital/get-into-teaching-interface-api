@@ -5,7 +5,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::GetIntoTeachingR
 
   subject(:resource) { described_class.new(client) }
 
-  describe "#create_callback", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/get_into_teaching/create_callback" } do
+  describe "#create_callback", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/get_into_teaching/create_callback" } do
     let(:body) do
       {
         email: "johndoe@example.com",
@@ -27,7 +27,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::GetIntoTeachingR
     end
   end
 
-  describe "#matchback", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/get_into_teaching/matchback" } do
+  describe "#matchback", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/get_into_teaching/matchback" } do
     let(:body) do
       {
         email: "johndoe@example.com",
@@ -47,7 +47,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::GetIntoTeachingR
     end
   end
 
-  describe "#exchange_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/get_into_teaching/exchange_access_token" } do
+  describe "#exchange_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/get_into_teaching/exchange_access_token" } do
     let(:token) { "abc123" }
     let(:body) do
       {

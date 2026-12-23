@@ -9,7 +9,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#lookup_items.countries", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/countries" } do
+  describe "#lookup_items.countries", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/countries" } do
     subject(:result) { adapter.lookup_items.countries.all }
 
     it "returns CountryResource instances" do
@@ -34,7 +34,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#lookup_items.degree_countries", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/degree_countries" } do
+  describe "#lookup_items.degree_countries", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/degree_countries" } do
     subject(:result) { adapter.lookup_items.degree_countries.all }
 
     it "returns CountryResource instances" do
@@ -59,7 +59,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#lookup_items.teaching_subjects", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teaching_subjects" } do
+  describe "#lookup_items.teaching_subjects", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teaching_subjects" } do
     subject(:result) { adapter.lookup_items.teaching_subjects.all }
 
     it "returns TeachingSubjectResource instances" do
@@ -77,7 +77,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
   end
 
   describe "#pick_list_items.candidate.initial_teacher_training_years",
-           vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/initial_teacher_training_years" } do
+           vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/initial_teacher_training_years" } do
     subject(:result) { adapter.pick_list_items.candidate.initial_teacher_training_years.all }
 
     it "returns InitialTeacherTrainingYearResource instances" do
@@ -94,7 +94,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.preferred_education_phases", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/preferred_education_phases" } do
+  describe "#pick_list_items.candidate.preferred_education_phases", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/preferred_education_phases" } do
     subject(:result) { adapter.pick_list_items.candidate.preferred_education_phases.all }
 
     it "returns PreferredEducationPhaseResource instances" do
@@ -111,7 +111,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/channels" } do
+  describe "#pick_list_items.candidate.channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/channels" } do
     subject(:result) { adapter.pick_list_items.candidate.channels.all }
 
     it "returns ChannelResource instances" do
@@ -128,7 +128,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.mailing_list_subscription_channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/mailing_list_subscription_channels" } do
+  describe "#pick_list_items.candidate.mailing_list_subscription_channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/mailing_list_subscription_channels" } do
     subject(:result) { adapter.pick_list_items.candidate.mailing_list_subscription_channels.all }
 
     it "returns MailingListSubscriptionChannelResource instances" do
@@ -145,7 +145,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.event_subscription_channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/event_subscription_channels" } do
+  describe "#pick_list_items.candidate.event_subscription_channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/event_subscription_channels" } do
     subject(:result) { adapter.pick_list_items.candidate.event_subscription_channels.all }
 
     it "returns EventSubscriptionChannelResource instances" do
@@ -162,7 +162,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.teacher_training_adviser_subscription_channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teacher_training_adviser_subscription_channels" } do
+  describe "#pick_list_items.candidate.teacher_training_adviser_subscription_channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teacher_training_adviser_subscription_channels" } do
     subject(:result) { adapter.pick_list_items.candidate.teacher_training_adviser_subscription_channels.all }
 
     it "returns TeacherTrainingAdviserSubscriptionChannelResource instances" do
@@ -179,7 +179,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.gcse_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/gcse_statuses" } do
+  describe "#pick_list_items.candidate.gcse_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/gcse_statuses" } do
     subject(:result) { adapter.pick_list_items.candidate.gcse_statuses.all }
 
     it "returns GcseStatusResource instances" do
@@ -196,7 +196,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.retake_gcse_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/retake_gcse_statuses" } do
+  describe "#pick_list_items.candidate.retake_gcse_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/retake_gcse_statuses" } do
     subject(:result) { adapter.pick_list_items.candidate.retake_gcse_statuses.all }
 
     it "returns RetakeGcseStatusResource instances" do
@@ -213,7 +213,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.consideration_journey_stages", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/consideration_journey_stages" } do
+  describe "#pick_list_items.candidate.consideration_journey_stages", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/consideration_journey_stages" } do
     subject(:result) { adapter.pick_list_items.candidate.consideration_journey_stages.all }
 
     it "returns ConsiderationJourneyStageResource instances" do
@@ -230,7 +230,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.adviser_eligibilities", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/adviser_eligibilities" } do
+  describe "#pick_list_items.candidate.adviser_eligibilities", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/adviser_eligibilities" } do
     subject(:result) { adapter.pick_list_items.candidate.adviser_eligibilities.all }
 
     it "returns AdviserEligibilityResource instances" do
@@ -247,7 +247,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.adviser_requirements", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/adviser_requirements" } do
+  describe "#pick_list_items.candidate.adviser_requirements", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/adviser_requirements" } do
     subject(:result) { adapter.pick_list_items.candidate.adviser_requirements.all }
 
     it "returns AdviserRequirementResource instances" do
@@ -264,7 +264,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.types", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/types" } do
+  describe "#pick_list_items.candidate.types", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/types" } do
     subject(:result) { adapter.pick_list_items.candidate.types.all }
 
     it "returns TypeResource instances" do
@@ -281,7 +281,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.assignment_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/assignment_statuses" } do
+  describe "#pick_list_items.candidate.assignment_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/assignment_statuses" } do
     subject(:result) { adapter.pick_list_items.candidate.assignment_statuses.all }
 
     it "returns AssignmentStatusResource instances" do
@@ -298,7 +298,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.situations", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/situations" } do
+  describe "#pick_list_items.candidate.situations", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/situations" } do
     subject(:result) { adapter.pick_list_items.candidate.situations.all }
 
     it "returns SituationResource instances" do
@@ -315,7 +315,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.citizenships", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/citizenships" } do
+  describe "#pick_list_items.candidate.citizenships", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/citizenships" } do
     subject(:result) { adapter.pick_list_items.candidate.citizenships.all }
 
     it "returns CitizenshipResource instances" do
@@ -332,7 +332,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.visa_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/visa_statuses" } do
+  describe "#pick_list_items.candidate.visa_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/visa_statuses" } do
     subject(:result) { adapter.pick_list_items.candidate.visa_statuses.all }
 
     it "returns VisaStatusResource instances" do
@@ -349,7 +349,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.locations", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/locations" } do
+  describe "#pick_list_items.candidate.locations", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/locations" } do
     subject(:result) { adapter.pick_list_items.candidate.locations.all }
 
     it "returns LocationResource instances" do
@@ -366,7 +366,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.candidate.has_qualified_teacher_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/has_qualified_teacher_statuses" } do
+  describe "#pick_list_items.candidate.has_qualified_teacher_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/has_qualified_teacher_statuses" } do
     subject(:result) { adapter.pick_list_items.candidate.has_qualified_teacher_statuses.all }
 
     it "returns HasQualifiedTeacherStatusResource instances" do
@@ -383,7 +383,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.qualification.degree_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/degree_statuses" } do
+  describe "#pick_list_items.qualification.degree_statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/degree_statuses" } do
     subject(:result) { adapter.pick_list_items.qualification.degree_statuses.all }
 
     it "returns DegreeStatusResource instances" do
@@ -400,7 +400,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.qualification.types", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/qualification/types" } do
+  describe "#pick_list_items.qualification.types", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/qualification/types" } do
     subject(:result) { adapter.pick_list_items.qualification.types.all }
 
     it "returns TypeResource instances" do
@@ -417,7 +417,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.qualification.uk_degree_grades", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/uk_degree_grades" } do
+  describe "#pick_list_items.qualification.uk_degree_grades", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/uk_degree_grades" } do
     subject(:result) { adapter.pick_list_items.qualification.uk_degree_grades.all }
 
     it "returns UkDegreeGradeResource instances" do
@@ -434,7 +434,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.past_teaching_position.education_phases", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/education_phases" } do
+  describe "#pick_list_items.past_teaching_position.education_phases", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/education_phases" } do
     subject(:result) { adapter.pick_list_items.past_teaching_position.education_phases.all }
 
     it "returns EducationPhaseResource instances" do
@@ -451,7 +451,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.teaching_event.types", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/teaching_event/types" } do
+  describe "#pick_list_items.teaching_event.types", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/teaching_event/types" } do
     subject(:result) { adapter.pick_list_items.teaching_event.types.all }
 
     it "returns TypeResource instances" do
@@ -468,7 +468,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.teaching_event.regions", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/teaching_event/regions" } do
+  describe "#pick_list_items.teaching_event.regions", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/teaching_event/regions" } do
     subject(:result) { adapter.pick_list_items.teaching_event.regions.all }
 
     it "returns RegionResource instances" do
@@ -485,7 +485,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.teaching_event.statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/teaching_event/statuses" } do
+  describe "#pick_list_items.teaching_event.statuses", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/teaching_event/statuses" } do
     subject(:result) { adapter.pick_list_items.teaching_event.statuses.all }
 
     it "returns StatusResource instances" do
@@ -502,7 +502,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.teaching_event.registration_channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/teaching_event/registration_channels" } do
+  describe "#pick_list_items.teaching_event.registration_channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/teaching_event/registration_channels" } do
     subject(:result) { adapter.pick_list_items.teaching_event.registration_channels.all }
 
     it "returns RegistrationChannelResource instances" do
@@ -519,7 +519,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.phone_call.channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/phone_call/channels" } do
+  describe "#pick_list_items.phone_call.channels", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/phone_call/channels" } do
     subject(:result) { adapter.pick_list_items.phone_call.channels.all }
 
     it "returns ChannelResource instances" do
@@ -536,7 +536,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.service_subscription.types", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/service_subscription/types" } do
+  describe "#pick_list_items.service_subscription.types", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/service_subscription/types" } do
     subject(:result) { adapter.pick_list_items.service_subscription.types.all }
 
     it "returns TypeResource instances" do
@@ -553,7 +553,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.contact_creation_channel.sources", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/contact_creation_channel/sources" } do
+  describe "#pick_list_items.contact_creation_channel.sources", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/contact_creation_channel/sources" } do
     subject(:result) { adapter.pick_list_items.contact_creation_channel.sources.all }
 
     it "returns SourceResource instances" do
@@ -570,7 +570,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.contact_creation_channel.services", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/contact_creation_channel/services" } do
+  describe "#pick_list_items.contact_creation_channel.services", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/contact_creation_channel/services" } do
     subject(:result) { adapter.pick_list_items.contact_creation_channel.services.all }
 
     it "returns ServiceResource instances" do
@@ -587,7 +587,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.contact_creation_channel.activities", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/contact_creation_channel/activities" } do
+  describe "#pick_list_items.contact_creation_channel.activities", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/contact_creation_channel/activities" } do
     subject(:result) { adapter.pick_list_items.contact_creation_channel.activities.all }
 
     it "returns ActivityResource instances" do
@@ -604,7 +604,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#pick_list_items.teaching_event.accessibility_items", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/pick_list_items/teaching_event/accessibility_items" } do
+  describe "#pick_list_items.teaching_event.accessibility_items", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/pick_list_items/teaching_event/accessibility_items" } do
     subject(:result) { adapter.pick_list_items.teaching_event.accessibility_items.all }
 
     it "returns AccessibilityItemResource instances" do
@@ -621,7 +621,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#callback_booking_quotas", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/callback_booking_quotas" } do
+  describe "#callback_booking_quotas", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/callback_booking_quotas" } do
     subject(:result) { adapter.callback_booking_quotas.all }
 
     it "returns CallbackBookingQuotaResource instances" do
@@ -644,7 +644,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#teaching_event_buildings", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teaching_event_buildings" } do
+  describe "#teaching_event_buildings", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teaching_event_buildings" } do
     subject(:result) { adapter.teaching_event_buildings.all }
 
     it "returns TeachingEvents::BuildingResource instances" do
@@ -709,7 +709,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Client do
     end
   end
 
-  describe "#privacy_policies", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/privacy_policies" } do
+  describe "#privacy_policies", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/privacy_policies" } do
     subject(:result) { adapter.privacy_policies.find("4872c8ed-0229-f111-8342-7c1e5285e3ab") }
 
     it "returns PrivacyPolicyResource instance" do

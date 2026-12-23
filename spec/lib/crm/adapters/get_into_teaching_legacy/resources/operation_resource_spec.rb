@@ -7,12 +7,12 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::OperationResourc
   subject(:resource) { described_class.new(client) }
 
   describe "#health_check" do
-    it "returns a HealthCheckResource instance", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/operations/health_check" } do
+    it "returns a HealthCheckResource instance", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/operations/health_check" } do
       result = resource.health_check
       expect(result).to be_a(CRM::Resources::Operations::HealthCheckResource)
     end
 
-    it "deserializes the response correctly", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/operations/health_check" } do
+    it "deserializes the response correctly", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/operations/health_check" } do
       result = resource.health_check
       expect(result.git_commit_sha).to eq("2bf37a2")
       expect(result.environment).to eq("Staging")

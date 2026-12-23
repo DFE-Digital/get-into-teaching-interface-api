@@ -5,7 +5,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::CandidatesResour
 
   subject(:resource) { described_class.new(client) }
 
-  describe "#create_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/candidates/access_token" } do
+  describe "#create_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/candidates/access_token" } do
     let(:body) do
       {
         email: "johndoe@example.com",

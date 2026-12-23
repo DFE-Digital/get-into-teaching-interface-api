@@ -5,7 +5,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::TeacherTrainingA
 
   subject(:resource) { described_class.new(client) }
 
-  describe "#create_candidate", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teacher_training_adviser/candidates" } do
+  describe "#create_candidate", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teacher_training_adviser/candidates" } do
     let(:body) do
       {
         email: "test@example.com",
@@ -25,7 +25,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::TeacherTrainingA
     end
   end
 
-  describe "#matchback", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teacher_training_adviser/matchback" } do
+  describe "#matchback", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teacher_training_adviser/matchback" } do
     let(:body) do
       {
         email: "johndoe@example.com",
@@ -42,7 +42,7 @@ RSpec.describe CRM::Adapters::GetIntoTeachingLegacy::Resources::TeacherTrainingA
     end
   end
 
-  describe "#exchange_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/teacher_training_adviser/exchange_access_token" } do
+  describe "#exchange_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeachingLegacy_Client/teacher_training_adviser/exchange_access_token" } do
     let(:token) { "abc123" }
     let(:body) do
       {
