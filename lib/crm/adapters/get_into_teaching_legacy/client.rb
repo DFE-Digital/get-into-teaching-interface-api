@@ -5,7 +5,7 @@ module CRM
         attr_reader :base_url, :api_key
 
         def initialize(
-          base_url: ENV["GET_INTO_TEACHING_BASE_URL"],
+          base_url: ENV["GET_INTO_TEACHING_LEGACY_BASE_URL"],
           api_key:
         )
           @base_url = base_url

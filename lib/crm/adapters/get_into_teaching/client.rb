@@ -4,7 +4,7 @@ module CRM
       class Client
         attr_reader :base_url, :api_token
 
-        def initialize(base_url: ENV["GET_INTO_TEACHING_NEW_BASE_URL"], api_token:)
+        def initialize(base_url: ENV["GET_INTO_TEACHING_BASE_URL"], api_token:)
           @base_url = base_url
           @api_token = api_token
         end
