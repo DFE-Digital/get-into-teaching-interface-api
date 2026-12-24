@@ -1,18 +1,18 @@
 class API::SchoolsExperience::CandidatesController < API::ApplicationController
   def index
-    render json: client.schools_experience.all(ids: index_params)
+    render json: crm_client.schools_experience.all(ids: index_params)
   end
 
   def show
     data = Rails.cache.fetch(**cache_options.to_h) do
-      client.schools_experience.find(params[:id])
+      crm_client.schools_experience.find(params[:id])
     end
     render json: data
   end
 
   def create
     candidate = SchoolsExperience::Candidate.new(
-      client:,
+      client: crm_client,
       request_params:
     )
 
@@ -35,14 +35,6 @@ class API::SchoolsExperience::CandidatesController < API::ApplicationController
   def request_params
     params.permit(
       SchoolsExperience::Candidate::ATTRIBUTES.map { |attr| attr[:name] }
-    )
-  end
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_key: @current_api_token.crm_key,
-      )
     )
   end
 end

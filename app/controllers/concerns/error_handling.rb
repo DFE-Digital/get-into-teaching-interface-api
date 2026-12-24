@@ -34,6 +34,10 @@ module ErrorHandling
       render_errors([ exception.message ], :forbidden)
     end
 
+    rescue_from CRM::AccessToken::Error do |exception|
+      render_errors([ I18n.t("api.errors.service_unavailable") ], :service_unavailable)
+    end
+
     rescue_from ActionController::ParameterMissing do |exception|
       render_errors([ exception.message ], :bad_request)
     end

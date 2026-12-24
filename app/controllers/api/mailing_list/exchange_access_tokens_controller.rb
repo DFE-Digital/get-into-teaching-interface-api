@@ -1,7 +1,7 @@
 class API::MailingList::ExchangeAccessTokensController < API::ApplicationController
   def create
     exchange = MailingList::ExchangeAccessToken.new(
-      client:,
+      client: crm_client,
       request_params:
     )
 
@@ -26,14 +26,6 @@ class API::MailingList::ExchangeAccessTokensController < API::ApplicationControl
       :last_name,
       :date_of_birth,
       :reference,
-    )
-  end
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_key: @current_api_token.crm_key,
-      )
     )
   end
 end

@@ -8,14 +8,6 @@ class API::PrivacyPolicies::LatestController < API::ApplicationController
 
   private
 
-  def crm_client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_key: @current_api_token.crm_key,
-      )
-    )
-  end
-
   def not_found_resource_name = "privacy_policies"
   def not_found_id = "latest"
 end

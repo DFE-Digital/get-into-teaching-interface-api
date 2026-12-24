@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: post
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/get_into_teaching/callbacks/matchback
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/get_into_teaching/callbacks/matchback
     body:
       encoding: UTF-8
       string: '{"email":"johndoe@example.com","first_name":"John","last_name":"Doe","date_of_birth":"1990-01-01"}'

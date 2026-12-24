@@ -64,7 +64,7 @@ RSpec.describe CRM::Client do
   describe "#teacher_training_adviser" do
     context "with a GetIntoTeaching adapter" do
       it "returns a GIT TeacherTrainingAdviser::Resource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
 
         expect(client.teacher_training_adviser)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::TeacherTrainingAdviser::Resource)
@@ -90,7 +90,7 @@ RSpec.describe CRM::Client do
   describe "#get_into_teaching" do
     context "with a GetIntoTeaching adapter" do
       it "returns a GIT GetIntoTeachingResource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
 
         expect(client.get_into_teaching)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::GetIntoTeachingResource)
@@ -116,7 +116,7 @@ RSpec.describe CRM::Client do
   describe "#schools_experience" do
     context "with a GetIntoTeaching adapter" do
       it "returns a GIT SchoolsExperienceResource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
 
         expect(client.schools_experience)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::SchoolsExperienceResource)
@@ -142,7 +142,7 @@ RSpec.describe CRM::Client do
   describe "#operations" do
     context "with a GetIntoTeaching adapter" do
       it "returns a GIT OperationResource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
 
         expect(client.operations)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::OperationResource)
@@ -168,7 +168,7 @@ RSpec.describe CRM::Client do
   describe "#teaching_events" do
     context "with a GetIntoTeaching adapter" do
       it "returns a GIT TeachingEventsResource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
 
         expect(client.teaching_events)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::TeachingEventsResource)

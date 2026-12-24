@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: post
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/teaching_events
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/teaching_events
     body:
       encoding: UTF-8
       string: '{"typeId":222750012,"statusId":222750000,"readableId":"test-event-123","name":"Test
@@ -32,7 +32,7 @@ http_interactions:
       Connection:
       - keep-alive
       Location:
-      - http://getintoteachingapi-development.test.teacherservices.cloud/api/teaching_events/test-event-123
+      - https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/teaching_events/test-event-123
       X-Frame-Options:
       - deny
       X-Xss-Protection:

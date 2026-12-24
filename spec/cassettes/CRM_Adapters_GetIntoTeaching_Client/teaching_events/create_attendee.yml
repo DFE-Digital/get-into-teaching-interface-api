@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: post
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/teaching_events/attendees
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/teaching_events/attendees
     body:
       encoding: UTF-8
       string: '{"eventId":"6a1f3a0f-9c76-f011-b4cb-7c1e5283b7df","email":"johndoe@example.com","firstName":"John","lastName":"Doe","acceptedPolicyId":"4872c8ed-0229-f111-8342-7c1e5285e3ab"}'

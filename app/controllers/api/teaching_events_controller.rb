@@ -1,15 +1,15 @@
 class API::TeachingEventsController < API::ApplicationController
   def search
-    render json: client.teaching_events.all(search_params)
+    render json: crm_client.teaching_events.all(search_params)
   end
 
   def show
-    render json: client.teaching_events.find(params.expect(:id))
+    render json: crm_client.teaching_events.find(params.expect(:id))
   end
 
   def create
     event = TeachingEvents::Event.new(
-      client:,
+      client: crm_client,
       request_params:
     )
 
@@ -62,14 +62,6 @@ private
       :scribble_id,
       building: {},
       accessibility_options: []
-    )
-  end
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_key: @current_api_token.crm_key,
-      )
     )
   end
 end

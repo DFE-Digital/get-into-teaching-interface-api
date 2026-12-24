@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/pick_list_items/candidate/initial_teacher_training_years
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/pick_list_items/candidate/initial_teacher_training_years
     body:
       encoding: US-ASCII
       string: ''

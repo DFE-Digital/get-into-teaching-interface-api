@@ -1,7 +1,7 @@
 class API::TeacherTrainingAdviser::MatchbacksController < API::ApplicationController
   def create
     matchback = TeacherTrainingAdviser::Matchback.new(
-      client:,
+      client: crm_client,
       request_params:
     )
 
@@ -20,14 +20,6 @@ class API::TeacherTrainingAdviser::MatchbacksController < API::ApplicationContro
   def request_params
     params.permit(
       TeacherTrainingAdviser::Matchback::ATTRIBUTES.map { |attr| attr[:name] }
-    )
-  end
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_key: @current_api_token.crm_key,
-      )
     )
   end
 end

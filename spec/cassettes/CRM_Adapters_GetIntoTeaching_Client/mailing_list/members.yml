@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: post
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/mailing_list/members
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/mailing_list/members
     body:
       encoding: UTF-8
       string: '{"email":"johndoe@example.com","firstName":"John","lastName":"Doe","acceptedPolicyId":"4872c8ed-0229-f111-8342-7c1e5285e3ab","considerationJourneyStageId":222750000,"preferredTeachingSubjectId":"b02655a1-2afa-e811-a981-000d3a276620","addressPostcode":"BN1

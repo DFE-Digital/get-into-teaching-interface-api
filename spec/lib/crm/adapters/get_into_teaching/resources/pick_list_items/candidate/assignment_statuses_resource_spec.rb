@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe CRM::Adapters::GetIntoTeaching::Resources::PickListItems::Candidate::AssignmentStatusesResource do
   let(:base_url) { "https://test.example.com" }
-  let(:client) { CRM::Adapters::GetIntoTeaching::Client.new(base_url: base_url, api_key: "test-key") }
+  let(:client) { CRM::Adapters::GetIntoTeaching::Client.new(base_url: base_url, api_token: "test-key") }
 
   subject(:resource) { described_class.new(client) }
 

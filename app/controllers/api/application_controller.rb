@@ -1,9 +1,10 @@
 class API::ApplicationController < ActionController::API
-  class NotAuthorisedError < StandardError; end
   include ActionController::HttpAuthentication::Token::ControllerMethods
   include TokenAuth
   include Cacheable
   include ErrorHandling
+
+  before_action :require_crm_token!
 
   def render_errors(messages, status)
     render status:, json: {
@@ -21,5 +22,19 @@ class API::ApplicationController < ActionController::API
         }
       end,
     }
+  end
+
+  private
+
+  def require_crm_token!
+    @crm_token ||= CRM::AccessToken.fetch
+  end
+
+  def crm_client
+    @client ||= CRM::Client.new(
+      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
+        api_token: @crm_token,
+      )
+    )
   end
 end

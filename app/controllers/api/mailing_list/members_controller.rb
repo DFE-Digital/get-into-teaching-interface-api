@@ -1,7 +1,7 @@
 class API::MailingList::MembersController < API::ApplicationController
   def create
     member = MailingList::Member.new(
-      client:,
+      client: crm_client,
       request_params:
     )
 
@@ -20,16 +20,6 @@ class API::MailingList::MembersController < API::ApplicationController
   def request_params
     params.permit(
       MailingList::Member::ATTRIBUTES.map { |attr| attr[:name] }
-    )
-  end
-
-private
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_key: @current_api_token.crm_key,
-      )
     )
   end
 end
