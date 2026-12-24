@@ -1,7 +1,7 @@
 class API::GetIntoTeaching::ExchangeAccessTokensController < API::ApplicationController
   def create
     exchange = GetIntoTeaching::ExchangeAccessToken.new(
-      client:,
+      client: crm_client,
       request_params:
     )
 
@@ -26,14 +26,6 @@ class API::GetIntoTeaching::ExchangeAccessTokensController < API::ApplicationCon
       :last_name,
       :date_of_birth,
       :reference,
-    )
-  end
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_token: @crm_token,
-      )
     )
   end
 end

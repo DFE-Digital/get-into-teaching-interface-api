@@ -1,7 +1,7 @@
 class API::SchoolsExperience::CandidateSchoolExperiencesController < API::ApplicationController
   def create
     school_experience = SchoolsExperience::CandidateSchoolExperience.new(
-      client:,
+      client: crm_client,
       request_params:
     )
 
@@ -19,16 +19,6 @@ class API::SchoolsExperience::CandidateSchoolExperiencesController < API::Applic
     params.require([ :id ])
     params.permit(
       SchoolsExperience::CandidateSchoolExperience::ATTRIBUTES.map { |attr| attr[:name] }
-    )
-  end
-
-private
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_token: @crm_token,
-      )
     )
   end
 end

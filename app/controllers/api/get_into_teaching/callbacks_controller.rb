@@ -1,7 +1,7 @@
 class API::GetIntoTeaching::CallbacksController < API::ApplicationController
   def create
     callback = GetIntoTeaching::Callback.new(
-      client:,
+      client: crm_client,
       request_params:
     )
 
@@ -19,13 +19,5 @@ private
 
   def request_params
     params.permit(GetIntoTeaching::Callback::ATTRIBUTES.map { |attr| attr[:name] })
-  end
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_token: @crm_token,
-      )
-    )
   end
 end

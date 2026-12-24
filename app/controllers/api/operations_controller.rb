@@ -1,15 +1,5 @@
 class API::OperationsController < API::ApplicationController
   def health_check
-    render json: client.operations.health_check
-  end
-
-private
-
-  def client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_token: @crm_token,
-      )
-    )
+    render json: crm_client.operations.health_check
   end
 end
