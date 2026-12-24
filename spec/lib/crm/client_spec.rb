@@ -63,7 +63,16 @@ RSpec.describe CRM::Client do
 
   describe "#teacher_training_adviser" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT TeacherTrainingAdviser::Resource" do
+      it "returns a GetIntoTeaching TeacherTrainingAdviser::Resource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
+
+        expect(client.teacher_training_adviser)
+          .to be_a(CRM::Adapters::GetIntoTeaching::Resources::TeacherTrainingAdviser::Resource)
+      end
+    end
+
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy TeacherTrainingAdviser::Resource" do
         client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
 
         expect(client.teacher_training_adviser)
@@ -89,7 +98,16 @@ RSpec.describe CRM::Client do
 
   describe "#get_into_teaching" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT GetIntoTeachingResource" do
+      it "returns a GetIntoTeaching GetIntoTeachingResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
+
+        expect(client.get_into_teaching)
+          .to be_a(CRM::Adapters::GetIntoTeaching::Resources::GetIntoTeachingResource)
+      end
+    end
+
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy GetIntoTeachingResource" do
         client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
 
         expect(client.get_into_teaching)
@@ -115,7 +133,16 @@ RSpec.describe CRM::Client do
 
   describe "#schools_experience" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT SchoolsExperienceResource" do
+      it "returns a GetIntoTeaching SchoolsExperienceResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
+
+        expect(client.schools_experience)
+          .to be_a(CRM::Adapters::GetIntoTeaching::Resources::SchoolsExperienceResource)
+      end
+    end
+
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy SchoolsExperienceResource" do
         client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
 
         expect(client.schools_experience)
@@ -141,7 +168,16 @@ RSpec.describe CRM::Client do
 
   describe "#operations" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT OperationResource" do
+      it "returns a GetIntoTeaching OperationResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
+
+        expect(client.operations)
+          .to be_a(CRM::Adapters::GetIntoTeaching::Resources::OperationResource)
+      end
+    end
+
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy OperationResource" do
         client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
 
         expect(client.operations)
@@ -167,7 +203,16 @@ RSpec.describe CRM::Client do
 
   describe "#teaching_events" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT TeachingEventsResource" do
+      it "returns a GetIntoTeaching TeachingEventsResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
+
+        expect(client.teaching_events)
+          .to be_a(CRM::Adapters::GetIntoTeaching::Resources::TeachingEventsResource)
+      end
+    end
+
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy TeachingEventsResource" do
         client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
 
         expect(client.teaching_events)

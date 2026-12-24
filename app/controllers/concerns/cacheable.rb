@@ -16,7 +16,7 @@ module Cacheable
   private
 
   def endpoint_cache_key
-    "#{request.path}_new_integration=#{Feature.new_integration_active?}"
+    "#{request.path}_new_integration=#{new_integration_active?}"
   end
 
   def cache_expires_in
