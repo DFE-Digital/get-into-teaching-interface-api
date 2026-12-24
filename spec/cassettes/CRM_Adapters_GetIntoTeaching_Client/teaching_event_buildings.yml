@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/teaching_event_buildings
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/teaching_event_buildings
     body:
       encoding: US-ASCII
       string: ''

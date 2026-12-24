@@ -18,9 +18,6 @@ require "action_view/railtie"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-# Load .env.local in test
-Dotenv::Rails.files.unshift(".env.local") if ENV["RAILS_ENV"] == "test"
-
 require "./lib/hosting_environment"
 require "./lib/json_parser"
 

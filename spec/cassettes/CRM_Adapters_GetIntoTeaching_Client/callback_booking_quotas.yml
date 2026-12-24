@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/callback_booking_quotas
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/callback_booking_quotas
     body:
       encoding: US-ASCII
       string: ''

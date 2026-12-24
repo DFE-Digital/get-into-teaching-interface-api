@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/teaching_events/search?startAfter=2025-01-01&typeIds=222750012
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/teaching_events/search?startAfter=2025-01-01&typeIds=222750012
     body:
       encoding: US-ASCII
       string: ''

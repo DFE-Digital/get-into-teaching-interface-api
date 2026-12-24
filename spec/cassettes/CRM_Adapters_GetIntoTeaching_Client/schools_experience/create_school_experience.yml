@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: post
-    uri: https://getintoteachingapi-development.test.teacherservices.cloud/api/schools_experience/candidates/candidate-123/school_experience
+    uri: https://gitiscrmapi-temp-g0ckerbsc7hwa9he.westeurope-01.azurewebsites.net/api/schools_experience/candidates/candidate-123/school_experience
     body:
       encoding: UTF-8
       string: '{"schoolUrn":"123456","durationOfPlacementInDays":5,"dateOfSchoolExperience":"2026-09-15","teachingSubjectId":"subject-1","notes":"Student showed great interest.","schoolName":"Example High School"}'
