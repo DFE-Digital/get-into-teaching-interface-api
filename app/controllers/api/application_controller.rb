@@ -17,12 +17,12 @@ class API::ApplicationController < ActionController::API
   end
 
   def fetch_crm_token
-    @crm_token_body ||= conn.post("/fad277c9-c60a-4da1-b5f3-b3b8b34a82f9/oauth2/v2.0/token") do |req|
+    @crm_token_body ||= conn.post("/#{ENV.fetch('AZURE_TENANT_ID')}/oauth2/v2.0/token") do |req|
       req.body = {
         grant_type: "client_credentials",
         client_id: ENV.fetch("CLIENT_ID"),
         client_secret: ENV.fetch("CLIENT_SECRET"),
-        scope: "api://1529b89c-63f7-46c5-b973-a4bdf969b79b/.default",
+        scope: ENV.fetch("CRM_SCOPE"),
       }
     end.body
   end
@@ -33,7 +33,6 @@ class API::ApplicationController < ActionController::API
       f.response :json
     end
   end
-
 
   def render_errors(messages, status)
     render status:, json: {
@@ -51,5 +50,15 @@ class API::ApplicationController < ActionController::API
         }
       end,
     }
+  end
+
+  private
+
+  def crm_client
+    @client ||= CRM::Client.new(
+      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
+        api_token: @crm_token,
+      )
+    )
   end
 end

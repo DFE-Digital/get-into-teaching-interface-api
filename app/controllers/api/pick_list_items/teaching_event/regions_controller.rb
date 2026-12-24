@@ -5,14 +5,4 @@ class API::PickListItems::TeachingEvent::RegionsController < API::ApplicationCon
     end
     render json: data
   end
-
-  private
-
-  def crm_client
-    @client ||= CRM::Client.new(
-      adapter: CRM::Adapters::GetIntoTeaching::Client.new(
-        api_token: @crm_token,
-      )
-    )
-  end
 end
