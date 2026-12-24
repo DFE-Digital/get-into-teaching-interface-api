@@ -35,7 +35,6 @@ module ErrorHandling
     end
 
     rescue_from CRM::AccessToken::Error do |exception|
-      Rails.logger.error(exception.message)
       render_errors([ I18n.t("api.errors.service_unavailable") ], :service_unavailable)
     end
 
