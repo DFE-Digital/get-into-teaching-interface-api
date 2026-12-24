@@ -63,18 +63,27 @@ RSpec.describe CRM::Client do
 
   describe "#teacher_training_adviser" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT TeacherTrainingAdviser::Resource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
+      it "returns a GetIntoTeaching TeacherTrainingAdviser::Resource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
 
         expect(client.teacher_training_adviser)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::TeacherTrainingAdviser::Resource)
       end
     end
 
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy TeacherTrainingAdviser::Resource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+
+        expect(client.teacher_training_adviser)
+          .to be_a(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeacherTrainingAdviser::Resource)
+      end
+    end
+
     context "with an injected adapter" do
-      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeaching::Client) }
+      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeachingLegacy::Client) }
       let(:teacher_training_adviser_resource) do
-        instance_double(CRM::Adapters::GetIntoTeaching::Resources::TeacherTrainingAdviser::Resource)
+        instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeacherTrainingAdviser::Resource)
       end
 
       before { allow(adapter).to receive(:teacher_training_adviser).and_return(teacher_training_adviser_resource) }
@@ -89,18 +98,27 @@ RSpec.describe CRM::Client do
 
   describe "#get_into_teaching" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT GetIntoTeachingResource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
+      it "returns a GetIntoTeaching GetIntoTeachingResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
 
         expect(client.get_into_teaching)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::GetIntoTeachingResource)
       end
     end
 
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy GetIntoTeachingResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+
+        expect(client.get_into_teaching)
+          .to be_a(CRM::Adapters::GetIntoTeachingLegacy::Resources::GetIntoTeachingResource)
+      end
+    end
+
     context "with an injected adapter" do
-      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeaching::Client) }
+      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeachingLegacy::Client) }
       let(:get_into_teaching_resource) do
-        instance_double(CRM::Adapters::GetIntoTeaching::Resources::GetIntoTeachingResource)
+        instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::GetIntoTeachingResource)
       end
 
       before { allow(adapter).to receive(:get_into_teaching).and_return(get_into_teaching_resource) }
@@ -115,18 +133,27 @@ RSpec.describe CRM::Client do
 
   describe "#schools_experience" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT SchoolsExperienceResource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
+      it "returns a GetIntoTeaching SchoolsExperienceResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
 
         expect(client.schools_experience)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::SchoolsExperienceResource)
       end
     end
 
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy SchoolsExperienceResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+
+        expect(client.schools_experience)
+          .to be_a(CRM::Adapters::GetIntoTeachingLegacy::Resources::SchoolsExperienceResource)
+      end
+    end
+
     context "with an injected adapter" do
-      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeaching::Client) }
+      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeachingLegacy::Client) }
       let(:schools_experience_resource) do
-        instance_double(CRM::Adapters::GetIntoTeaching::Resources::SchoolsExperienceResource)
+        instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::SchoolsExperienceResource)
       end
 
       before { allow(adapter).to receive(:schools_experience).and_return(schools_experience_resource) }
@@ -141,18 +168,27 @@ RSpec.describe CRM::Client do
 
   describe "#operations" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT OperationResource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
+      it "returns a GetIntoTeaching OperationResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
 
         expect(client.operations)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::OperationResource)
       end
     end
 
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy OperationResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+
+        expect(client.operations)
+          .to be_a(CRM::Adapters::GetIntoTeachingLegacy::Resources::OperationResource)
+      end
+    end
+
     context "with an injected adapter" do
-      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeaching::Client) }
+      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeachingLegacy::Client) }
       let(:operation_resource) do
-        instance_double(CRM::Adapters::GetIntoTeaching::Resources::OperationResource)
+        instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::OperationResource)
       end
 
       before { allow(adapter).to receive(:operations).and_return(operation_resource) }
@@ -167,18 +203,27 @@ RSpec.describe CRM::Client do
 
   describe "#teaching_events" do
     context "with a GetIntoTeaching adapter" do
-      it "returns a GIT TeachingEventsResource" do
-        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-key"))
+      it "returns a GetIntoTeaching TeachingEventsResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeaching::Client.new(base_url: "https://test.example.com", api_token: "test-token"))
 
         expect(client.teaching_events)
           .to be_a(CRM::Adapters::GetIntoTeaching::Resources::TeachingEventsResource)
       end
     end
 
+    context "with a GetIntoTeachingLegacy adapter" do
+      it "returns a GetIntoTeachingLegacy TeachingEventsResource" do
+        client = described_class.new(adapter: CRM::Adapters::GetIntoTeachingLegacy::Client.new(base_url: "https://test.example.com", api_key: "test-key"))
+
+        expect(client.teaching_events)
+          .to be_a(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeachingEventsResource)
+      end
+    end
+
     context "with an injected adapter" do
-      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeaching::Client) }
+      let(:adapter) { instance_double(CRM::Adapters::GetIntoTeachingLegacy::Client) }
       let(:teaching_events_resource) do
-        instance_double(CRM::Adapters::GetIntoTeaching::Resources::TeachingEventsResource)
+        instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeachingEventsResource)
       end
 
       before { allow(adapter).to receive(:teaching_events).and_return(teaching_events_resource) }

@@ -5,7 +5,7 @@ RSpec.describe "API::TeachingEvents", type: :request do
   include APIHelper
 
   let(:teaching_events_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::TeachingEventsResource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::TeachingEventsResource)
   end
   let(:crm_client) { instance_double(CRM::Client, teaching_events: teaching_events_resource) }
 
@@ -68,7 +68,7 @@ RSpec.describe "API::TeachingEvents", type: :request do
     describe "when the CRM is unavailable" do
       before do
         allow(teaching_events_resource).to receive(:all)
-          .and_raise(CRM::Adapters::GetIntoTeaching::Resource::Error)
+          .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::Error)
       end
 
       it "returns 503" do
@@ -128,7 +128,7 @@ RSpec.describe "API::TeachingEvents", type: :request do
     describe "when the event is not found" do
       before do
         allow(teaching_events_resource).to receive(:find)
-          .and_raise(CRM::Adapters::GetIntoTeaching::Resource::NotFoundError)
+          .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::NotFoundError)
       end
 
       it "returns 404" do
@@ -140,7 +140,7 @@ RSpec.describe "API::TeachingEvents", type: :request do
     describe "when the CRM is unavailable" do
       before do
         allow(teaching_events_resource).to receive(:find)
-          .and_raise(CRM::Adapters::GetIntoTeaching::Resource::Error)
+          .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::Error)
       end
 
       it "returns 503" do
@@ -219,7 +219,7 @@ RSpec.describe "API::TeachingEvents", type: :request do
     describe "when the CRM returns a bad request" do
       let(:errors) do
         [
-          CRM::Adapters::GetIntoTeaching::Resource::ErrorObjects.new(
+          CRM::Adapters::GetIntoTeachingLegacy::Resource::ErrorObjects.new(
             attribute: "name",
             message: "can't be blank",
           ),
@@ -228,7 +228,7 @@ RSpec.describe "API::TeachingEvents", type: :request do
 
       before do
         allow(teaching_events_resource).to receive(:create)
-          .and_raise(CRM::Adapters::GetIntoTeaching::Resource::BadRequestError.new(errors))
+          .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::BadRequestError.new(errors))
       end
 
       it "returns 400" do
@@ -256,7 +256,7 @@ RSpec.describe "API::TeachingEvents", type: :request do
     describe "when the CRM is unavailable" do
       before do
         allow(teaching_events_resource).to receive(:create)
-          .and_raise(CRM::Adapters::GetIntoTeaching::Resource::Error)
+          .and_raise(CRM::Adapters::GetIntoTeachingLegacy::Resource::Error)
       end
 
       it "returns 503" do

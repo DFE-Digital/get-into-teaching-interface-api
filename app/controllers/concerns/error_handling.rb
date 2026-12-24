@@ -7,11 +7,13 @@ module ErrorHandling
     # Error must be declared first. Rails searches rescue_handlers in reverse declaration order
     # (last-declared wins). Since NotFoundError < Error, both handlers match a NotFoundError;
     # declaring Error first ensures the NotFoundError handler (declared last) takes priority.
-    rescue_from CRM::Adapters::GetIntoTeaching::Resource::Error do
+    rescue_from CRM::Adapters::GetIntoTeachingLegacy::Resource::Error,
+                CRM::Adapters::GetIntoTeaching::Resource::Error do
       render_errors([ I18n.t("api.errors.service_unavailable") ], :service_unavailable)
     end
 
-    rescue_from CRM::Adapters::GetIntoTeaching::Resource::NotFoundError do
+    rescue_from CRM::Adapters::GetIntoTeachingLegacy::Resource::NotFoundError,
+                CRM::Adapters::GetIntoTeaching::Resource::NotFoundError do
       resource_name = not_found_resource_name
       render json: {
         error: {
@@ -22,15 +24,18 @@ module ErrorHandling
       }, status: :not_found
     end
 
-    rescue_from CRM::Adapters::GetIntoTeaching::Resource::BadRequestError do |exception|
+    rescue_from CRM::Adapters::GetIntoTeachingLegacy::Resource::BadRequestError,
+                CRM::Adapters::GetIntoTeaching::Resource::BadRequestError do |exception|
       render_error_objects(exception.errors, :bad_request)
     end
 
-    rescue_from CRM::Adapters::GetIntoTeaching::Resource::UnauthorizedError do |exception|
+    rescue_from CRM::Adapters::GetIntoTeachingLegacy::Resource::UnauthorizedError,
+                CRM::Adapters::GetIntoTeaching::Resource::UnauthorizedError do |exception|
       render_errors([ exception.message ], :unauthorized)
     end
 
-    rescue_from CRM::Adapters::GetIntoTeaching::Resource::Forbidden do |exception|
+    rescue_from CRM::Adapters::GetIntoTeachingLegacy::Resource::Forbidden,
+                CRM::Adapters::GetIntoTeaching::Resource::Forbidden do |exception|
       render_errors([ exception.message ], :forbidden)
     end
 

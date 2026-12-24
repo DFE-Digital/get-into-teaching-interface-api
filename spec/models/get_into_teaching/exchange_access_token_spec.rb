@@ -13,7 +13,7 @@ RSpec.describe GetIntoTeaching::ExchangeAccessToken do
   end
   let(:crm_client) { instance_double(CRM::Client) }
   let(:get_into_teaching_resource) do
-    instance_double(CRM::Adapters::GetIntoTeaching::Resources::GetIntoTeachingResource)
+    instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::GetIntoTeachingResource)
   end
 
   subject do

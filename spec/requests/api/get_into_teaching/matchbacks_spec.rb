@@ -27,7 +27,7 @@ RSpec.describe "POST /api/get_into_teaching/matchbacks", type: :request do
       )
     end
     let(:get_into_teaching_resource) do
-      instance_double(CRM::Adapters::GetIntoTeaching::Resources::GetIntoTeachingResource)
+      instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::GetIntoTeachingResource)
     end
     let(:crm_client) { instance_double(CRM::Client, get_into_teaching: get_into_teaching_resource) }
 

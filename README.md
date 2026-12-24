@@ -31,6 +31,22 @@ integration = Integration.find_by(name: "Your integration")
 APIToken.create_with_random_token!(integration:, role: :get_into_teaching)
 ```
 
+## Switching CRM integration
+
+Requests go through one of two CRM adapters, chosen by the `new_integration` feature flag:
+
+| Flag | Adapter | Auth | Base URL |
+|---|---|---|---|
+| off or missing (default) | `CRM::Adapters::GetIntoTeachingLegacy` | API token's CRM key | `GET_INTO_TEACHING_LEGACY_BASE_URL` |
+| on | `CRM::Adapters::GetIntoTeaching` | Entra ID token (`AZURE_TENANT_ID`, `CLIENT_ID`, `CLIENT_SECRET`, `CRM_SCOPE`) | `GET_INTO_TEACHING_BASE_URL` |
+
+Switch it from a rails console. The change applies from the next request, and cached responses are kept separately for each adapter:
+
+```ruby
+Feature.find_or_create_by!(name: "new_integration").update!(active: true)  # new integration
+Feature.find_by!(name: "new_integration").update!(active: false)           # back to legacy
+```
+
 ## Getting started
 
 ### Prerequisites

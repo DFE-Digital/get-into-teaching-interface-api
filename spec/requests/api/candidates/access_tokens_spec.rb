@@ -16,7 +16,7 @@ RSpec.describe "POST /api/candidates/access_tokens", type: :request do
   describe "when the request is valid" do
     let(:crm_response) { instance_double(Faraday::Response, status: 204) }
     let(:candidate_resource) do
-      instance_double(CRM::Adapters::GetIntoTeaching::Resources::CandidatesResource)
+      instance_double(CRM::Adapters::GetIntoTeachingLegacy::Resources::CandidatesResource)
     end
     let(:crm_client) { instance_double(CRM::Client, candidates: candidate_resource) }
 
