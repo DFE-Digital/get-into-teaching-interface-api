@@ -3,7 +3,7 @@ module CRM
     class CallbackBookingQuotasResource
       # @return [Array<CRM::Resources::CallbackBookingQuotaResource]
       def all(*)
-        raise NotImplementedError
+        raise CRM::UnsupportedResourceError
       end
     end
   end

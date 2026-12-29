@@ -4,8 +4,9 @@ RSpec.describe "GET /api/callback_booking_quotas", type: :request do
   before { Rails.cache.clear }
   include APIHelper
 
+  let(:quotas) { double }
+
   before do
-    quotas = double
     allow(quotas).to receive(:all).and_return([ {
       "id" => "1", "time_slot" => "09:00", "day" => "Monday",
       "start_at" => "2026-01-01T09:00:00Z", "end_at" => "2026-01-01T17:00:00Z",
@@ -47,6 +48,26 @@ RSpec.describe "GET /api/callback_booking_quotas", type: :request do
       "quota",
       "is_available",
       )
+    end
+  end
+
+  describe "filtering by date" do
+    it "passes start_at and end_at to the CRM as startAt and endAt" do
+      get(api_callback_booking_quotas_path(start_at: "2026-10-29T14:30:00Z", end_at: "2026-10-29T16:30:00Z"), headers:)
+
+      expect(quotas).to have_received(:all).with("startAt" => "2026-10-29T14:30:00Z", "endAt" => "2026-10-29T16:30:00Z")
+    end
+
+    it "passes no filters when none are given" do
+      get(api_callback_booking_quotas_path, headers:)
+
+      expect(quotas).to have_received(:all).with(no_args)
+    end
+
+    it "ignores unknown query parameters" do
+      get(api_callback_booking_quotas_path(start_at: "2026-10-29T14:30:00Z", foo: "bar"), headers:)
+
+      expect(quotas).to have_received(:all).with("startAt" => "2026-10-29T14:30:00Z")
     end
   end
 end

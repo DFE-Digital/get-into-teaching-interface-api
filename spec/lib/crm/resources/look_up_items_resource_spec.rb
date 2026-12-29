@@ -4,20 +4,20 @@ RSpec.describe CRM::Resources::LookUpItemsResource do
   subject(:resource) { described_class.new }
 
   describe "#countries" do
-    it "raises NotImplementedError" do
-      expect { resource.countries }.to raise_error(NotImplementedError)
+    it "raises CRM::UnsupportedResourceError" do
+      expect { resource.countries }.to raise_error(CRM::UnsupportedResourceError)
     end
   end
 
   describe "#degree_countries" do
-    it "raises NotImplementedError" do
-      expect { resource.degree_countries }.to raise_error(NotImplementedError)
+    it "raises CRM::UnsupportedResourceError" do
+      expect { resource.degree_countries }.to raise_error(CRM::UnsupportedResourceError)
     end
   end
 
   describe "#teaching_subjects" do
-    it "raises NotImplementedError" do
-      expect { resource.teaching_subjects }.to raise_error(NotImplementedError)
+    it "raises CRM::UnsupportedResourceError" do
+      expect { resource.teaching_subjects }.to raise_error(CRM::UnsupportedResourceError)
     end
   end
 end

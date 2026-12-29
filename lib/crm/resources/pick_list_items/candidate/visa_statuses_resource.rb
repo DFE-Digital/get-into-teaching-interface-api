@@ -5,7 +5,7 @@ module CRM
         class VisaStatusesResource
           # @return [Array<CRM::Resources::PickListItems::Candidate::VisaStatusResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

@@ -3,7 +3,7 @@ module CRM
     module LookUpItems
       class TeachingSubjectsResource
         # @return [Array<CRM::Resources::LookUpItems::TeachingSubject>]
-        def all(*) = raise NotImplementedError
+        def all(*) = raise CRM::UnsupportedResourceError
       end
     end
   end

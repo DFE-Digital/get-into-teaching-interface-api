@@ -2,7 +2,7 @@ module CRM
   module Resources
     module PickListItems
       class PastTeachingPositionResource
-        def education_phases(*) = raise NotImplementedError
+        include CRM::UnsupportedResource
       end
     end
   end

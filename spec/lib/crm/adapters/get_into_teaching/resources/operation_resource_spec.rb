@@ -7,21 +7,17 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resources::OperationResource do
   subject(:resource) { described_class.new(client) }
 
   describe "#health_check" do
-    it "returns a HealthCheckResource instance", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/operations/health_check" } do
-      result = resource.health_check
-      expect(result).to be_a(CRM::Resources::Operations::HealthCheckResource)
+    it "returns an empty hash when the CRM API is healthy" do
+      stub_request(:get, "#{base_url}/api/operations/crm_health_check").to_return(status: 200)
+
+      expect(resource.health_check).to eq({})
     end
 
-    it "deserializes the response correctly", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/operations/health_check" } do
-      result = resource.health_check
-      expect(result.git_commit_sha).to eq("2bf37a2")
-      expect(result.environment).to eq("Staging")
-      expect(result.database).to eq("ok")
-      expect(result.hangfire).to eq("ok")
-      expect(result.crm).to eq("ok")
-      expect(result.redis).to eq("ok")
-      expect(result.notify).to eq("ok")
-      expect(result.status).to eq("healthy")
+    it "raises an error when the CRM API is unhealthy" do
+      stub_request(:get, "#{base_url}/api/operations/crm_health_check")
+        .to_return(status: 500, body: { error: "down" }.to_json, headers: { "Content-Type" => "application/json" })
+
+      expect { resource.health_check }.to raise_error(CRM::Adapters::GetIntoTeaching::Resource::Error)
     end
   end
 end

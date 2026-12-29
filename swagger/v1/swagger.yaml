@@ -36,6 +36,19 @@ paths:
       - Callback Booking Quotas
       summary: Retrieves all callback booking quotas.
       operationId: GetCallbackBookingQuotas
+      parameters:
+      - name: start_at
+        in: query
+        description: Returns slots starting on or after this date/time.
+        schema:
+          type: string
+          format: date-time
+      - name: end_at
+        in: query
+        description: Returns slots ending on or before this date/time.
+        schema:
+          type: string
+          format: date-time
       responses:
         200:
           description: successful
@@ -47,6 +60,8 @@ paths:
                   $ref: "#/components/schemas/CallbackBookingQuota"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/candidates/access_tokens":
     post:
       tags:
@@ -75,6 +90,8 @@ paths:
                   message: "Email can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/get_into_teaching/callbacks":
     post:
       tags:
@@ -102,6 +119,8 @@ paths:
                   message: "Email can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/get_into_teaching/matchbacks":
     post:
       tags:
@@ -135,6 +154,8 @@ paths:
                   message: "Matchback failed: candidate not found"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/get_into_teaching/candidates/exchange_access_token/{accessToken}":
     post:
       tags:
@@ -175,6 +196,8 @@ paths:
                   message: "Email can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/lookup_items/countries":
     get:
       tags:
@@ -192,6 +215,8 @@ paths:
                   $ref: "#/components/schemas/Country"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/lookup_items/degree_countries":
     get:
       tags:
@@ -210,6 +235,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/lookup_items/teaching_subjects":
     get:
       tags:
@@ -227,6 +254,8 @@ paths:
                   $ref: "#/components/schemas/TeachingSubject"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/mailing_list/members":
     post:
       tags:
@@ -262,6 +291,8 @@ paths:
                   message: "Email can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/mailing_list/members/exchange_access_token/{accessToken}":
     post:
       tags:
@@ -301,12 +332,18 @@ paths:
                   message: "Email can't be blank"
         401:
            $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/operations/health_check":
     get:
       tags:
       - Operations
       summary: Performs a health check.
-      description: Checks the health of the API and its dependencies.
+      description: |-
+        Checks the health of the API and its dependencies.
+
+        With the legacy CRM integration the response body contains the fields below.
+        With the new CRM integration the upstream check returns no details, so the body is an empty object (`{}`).
       operationId: HealthCheck
       responses:
         200:
@@ -314,7 +351,13 @@ paths:
           content:
             application/json:
               schema:
-                 $ref: "#/components/schemas/HealthCheckResponse"
+                oneOf:
+                - $ref: "#/components/schemas/HealthCheckResponse"
+                - type: object
+                  description: Empty body returned with the new CRM integration.
+                  additionalProperties: false
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/adviser_eligibilities":
     get:
       tags:
@@ -333,6 +376,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/adviser_requirements":
     get:
       tags:
@@ -351,6 +396,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/assignment_statuses":
     get:
       tags:
@@ -369,6 +416,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/channels":
     get:
       tags:
@@ -387,6 +436,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/citizenships":
     get:
       tags:
@@ -405,6 +456,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/consideration_journey_stages":
     get:
       tags:
@@ -423,6 +476,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/event_subscription_channels":
     get:
       tags:
@@ -441,6 +496,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/gcse_statuses":
     get:
       tags:
@@ -459,6 +516,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/has_qualified_teacher_statuses":
     get:
       tags:
@@ -477,6 +536,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/initial_teacher_training_years":
     get:
       tags:
@@ -495,6 +556,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/locations":
     get:
       tags:
@@ -513,6 +576,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/mailing_list_subscription_channels":
     get:
       tags:
@@ -531,6 +596,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/preferred_education_phases":
     get:
       tags:
@@ -549,6 +616,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/retake_gcse_statuses":
     get:
       tags:
@@ -567,6 +636,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/situations":
     get:
       tags:
@@ -585,6 +656,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/teacher_training_adviser_subscription_channels":
     get:
       tags:
@@ -603,6 +676,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/types":
     get:
       tags:
@@ -621,6 +696,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/visa_statuses":
     get:
       tags:
@@ -639,6 +716,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/activities":
     get:
       tags:
@@ -657,6 +736,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/services":
     get:
       tags:
@@ -675,6 +756,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/sources":
     get:
       tags:
@@ -693,6 +776,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/past_teaching_position/education_phases":
     get:
       tags:
@@ -711,6 +796,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/phone_call/channels":
     get:
       tags:
@@ -729,6 +816,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/degree_statuses":
     get:
       tags:
@@ -747,6 +836,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/types":
     get:
       tags:
@@ -765,6 +856,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/uk_degree_grades":
     get:
       tags:
@@ -783,6 +876,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/service_subscription/types":
     get:
       tags:
@@ -801,6 +896,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/accessibility_items":
     get:
       tags:
@@ -819,6 +916,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/regions":
     get:
       tags:
@@ -837,6 +936,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/registration_channels":
     get:
       tags:
@@ -855,6 +956,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/statuses":
     get:
       tags:
@@ -873,6 +976,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/types":
     get:
       tags:
@@ -891,6 +996,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/privacy_policies/latest":
     get:
       tags:
@@ -906,6 +1013,8 @@ paths:
                 $ref: "#/components/schemas/PrivacyPolicy"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/privacy_policies/{id}":
     get:
       tags:
@@ -928,6 +1037,8 @@ paths:
                 $ref: "#/components/schemas/PrivacyPolicy"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/schools_experience/candidates":
     get:
       tags:
@@ -957,6 +1068,8 @@ paths:
                   $ref: "#/components/schemas/SchoolsExperienceSignUp"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
     post:
       tags:
       - Schools Experience
@@ -986,6 +1099,8 @@ paths:
                   message: "first_name can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/schools_experience/candidates/{id}":
     get:
       tags:
@@ -1010,6 +1125,8 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         404:
           description: not found
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/schools_experience/candidates/exchange_access_token/{accessToken}":
     post:
       tags:
@@ -1050,6 +1167,8 @@ paths:
                   message: "Email can't be blank"
         401:
            $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/schools_experience/candidates/{id}/school_experience":
     post:
       tags:
@@ -1086,6 +1205,8 @@ paths:
                   message: "school_urn can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/teaching_event_buildings":
     get:
       tags:
@@ -1103,6 +1224,8 @@ paths:
                   $ref: "#/components/schemas/TeachingEventBuilding"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/teaching_events/search":
     get:
       tags:
@@ -1199,6 +1322,8 @@ paths:
                   message: "Postcode must be a valid UK postcode"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/teaching_events/{readable_id}":
     get:
       tags:
@@ -1223,6 +1348,8 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         404:
           description: not found
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/teaching_events":
     post:
       tags:
@@ -1275,6 +1402,8 @@ paths:
                   message: "name can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/teacher_training_adviser/candidates":
     post:
       tags:
@@ -1307,6 +1436,8 @@ paths:
                   message: "Email can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/teacher_training_adviser/candidates/exchange_access_token/{accessToken}":
     post:
       tags:
@@ -1346,6 +1477,8 @@ paths:
                   message: "Email can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/teacher_training_adviser/matchbacks":
     post:
       tags:
@@ -1378,6 +1511,8 @@ paths:
                   message: "Matchback failed: candidate not found"
         401:
           $ref: "#/components/responses/Unauthorized"
+        501:
+          $ref: "#/components/responses/NotImplemented"
 components:
   securitySchemes:
     bearerAuth:
@@ -2276,6 +2411,14 @@ components:
             errors:
             - error: Unauthorized
               message: Please provide a valid authentication token
+    NotImplemented:
+      description: not implemented - the active CRM adapter does not support this resource
+      content:
+        application/json:
+          example:
+            errors:
+            - error: NotImplemented
+              message: "CRM::Adapters::GetIntoTeaching::Resources::LookUpItemsResource does not support #countries"
 servers:
 - url: http://localhost:3000
 - url: https://get-into-teaching-interface-api-qa.test.teacherservices.cloud

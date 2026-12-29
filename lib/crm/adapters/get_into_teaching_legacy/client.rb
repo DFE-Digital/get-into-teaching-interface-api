@@ -2,6 +2,8 @@ module CRM
   module Adapters
     module GetIntoTeachingLegacy
       class Client
+        include CRM::UnsupportedResource
+
         attr_reader :base_url, :api_key
 
         def initialize(

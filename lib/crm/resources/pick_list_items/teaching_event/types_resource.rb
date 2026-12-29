@@ -5,7 +5,7 @@ module CRM
         class TypesResource
           # @return [Array<CRM::Resources::PickListItems::TeachingEvent::TypeResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

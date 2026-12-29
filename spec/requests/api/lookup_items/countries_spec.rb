@@ -41,4 +41,22 @@ RSpec.describe "GET /api/lookup_items/countries", type: :request do
       expect(country).to include("id", "value", "iso_code")
     end
   end
+
+  context "when the active CRM adapter does not support countries" do
+    before do
+      create(:feature, :active)
+      allow(CRM::AccessToken).to receive(:fetch).and_return("crm-token")
+      allow(CRM::Client).to receive(:new).and_call_original
+    end
+
+    it "returns 501 Not Implemented with an error message" do
+      get(api_lookup_items_countries_path, headers:)
+
+      expect(response).to have_http_status(:not_implemented)
+      expect(response.parsed_body["errors"]).to contain_exactly(
+        "error" => "NotImplemented",
+        "message" => "CRM::Adapters::GetIntoTeaching::Resources::LookUpItemsResource does not support #countries",
+      )
+    end
+  end
 end

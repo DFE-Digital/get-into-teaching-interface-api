@@ -2,11 +2,11 @@ module CRM
   module Resources
     class SchoolsExperienceResource
       def all(*)
-        raise NotImplementedError
+        raise CRM::UnsupportedResourceError
       end
 
       def find(*)
-        raise NotImplementedError
+        raise CRM::UnsupportedResourceError
       end
     end
   end
