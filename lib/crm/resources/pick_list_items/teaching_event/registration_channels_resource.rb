@@ -5,7 +5,7 @@ module CRM
         class RegistrationChannelsResource
           # @return [Array<CRM::Resources::PickListItems::TeachingEvent::RegistrationChannelResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

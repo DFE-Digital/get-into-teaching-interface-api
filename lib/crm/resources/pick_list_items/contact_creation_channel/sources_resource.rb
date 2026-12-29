@@ -5,7 +5,7 @@ module CRM
         class SourcesResource
           # @return [Array<CRM::Resources::PickListItems::ContactCreationChannel::SourceResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

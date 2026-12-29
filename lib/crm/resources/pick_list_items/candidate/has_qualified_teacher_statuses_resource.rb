@@ -5,7 +5,7 @@ module CRM
         class HasQualifiedTeacherStatusesResource
           # @return [Array<CRM::Resources::PickListItems::Candidate::HasQualifiedTeacherStatusResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

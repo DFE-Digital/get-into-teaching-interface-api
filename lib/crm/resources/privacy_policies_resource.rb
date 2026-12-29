@@ -3,7 +3,7 @@ module CRM
     class PrivacyPoliciesResource
       # @return [CRM::Resources::PrivacyPolicyResource]
       def find(*)
-        raise NotImplementedError
+        raise CRM::UnsupportedResourceError
       end
     end
   end

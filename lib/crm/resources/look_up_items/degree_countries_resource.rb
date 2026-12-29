@@ -4,7 +4,7 @@ module CRM
       class DegreeCountriesResource
         # @return [Array<CRM::Resources::LookUpItems::DegreeCountryResource>]
         def all(*)
-          raise NotImplementedError
+          raise CRM::UnsupportedResourceError
         end
       end
     end

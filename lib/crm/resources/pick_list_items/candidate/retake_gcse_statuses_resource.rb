@@ -5,7 +5,7 @@ module CRM
         class RetakeGcseStatusesResource
           # @return [Array<CRM::Resources::PickListItems::Candidate::RetakeGcseStatusResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

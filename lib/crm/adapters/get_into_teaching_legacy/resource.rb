@@ -2,6 +2,8 @@ module CRM
   module Adapters
     module GetIntoTeachingLegacy
       class Resource
+        include CRM::UnsupportedResource
+
         class Error < StandardError; end
         class NotFoundError < StandardError; end
         class UnauthorizedError < StandardError; end

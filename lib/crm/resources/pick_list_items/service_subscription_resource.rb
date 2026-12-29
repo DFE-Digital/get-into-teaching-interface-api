@@ -2,7 +2,7 @@ module CRM
   module Resources
     module PickListItems
       class ServiceSubscriptionResource
-        def types(*) = raise NotImplementedError
+        include CRM::UnsupportedResource
       end
     end
   end

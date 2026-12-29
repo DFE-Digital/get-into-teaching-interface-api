@@ -6,8 +6,8 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resources::LookUpItemsResource do
   subject(:resource) { described_class.new(client) }
 
   describe "#countries" do
-    it "returns a GIT LookUpItems::CountriesResource" do
-      expect(resource.countries).to be_a(CRM::Adapters::GetIntoTeaching::Resources::LookUpItems::CountriesResource)
+    it "raises CRM::UnsupportedResourceError" do
+      expect { resource.countries }.to raise_error(CRM::UnsupportedResourceError)
     end
   end
 

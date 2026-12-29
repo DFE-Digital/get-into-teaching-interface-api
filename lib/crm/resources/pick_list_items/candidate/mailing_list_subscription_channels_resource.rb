@@ -5,7 +5,7 @@ module CRM
         class MailingListSubscriptionChannelsResource
           # @return [Array<CRM::Resources::PickListItems::Candidate::MailingListSubscriptionChannelResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

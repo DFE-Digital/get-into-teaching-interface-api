@@ -5,7 +5,7 @@ module CRM
         class ConsiderationJourneyStagesResource
           # @return [Array<CRM::Resources::PickListItems::Candidate::ConsiderationJourneyStageResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

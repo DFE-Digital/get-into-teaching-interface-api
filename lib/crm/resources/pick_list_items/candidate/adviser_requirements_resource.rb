@@ -5,7 +5,7 @@ module CRM
         class AdviserRequirementsResource
           # @return [Array<CRM::Resources::PickListItems::Candidate::AdviserRequirementResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

@@ -5,7 +5,7 @@ module CRM
         class UkDegreeGradesResource
           # @return [Array<CRM::Resources::PickListItems::Qualification::UkDegreeGradeResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

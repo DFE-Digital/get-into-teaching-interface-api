@@ -9,28 +9,9 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Client do
     end
   end
 
-  describe "#lookup_items.countries", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/countries" } do
-    subject(:result) { adapter.lookup_items.countries.all }
-
-    it "returns CountryResource instances" do
-      expect(result).to all(be_a(CRM::Resources::LookUpItems::CountryResource))
-    end
-
-    it "deserializes the first entry correctly" do
-      expect(result.first).to eq(
-        CRM::Resources::LookUpItems::CountryResource.new(
-          id: "fdf3c2e6-74f9-e811-a97a-000d3a2760f2",
-          value: "Afghanistan",
-          iso_code: "AF"
-        )
-      )
-    end
-
-    it "handles entries with a nil iso_code" do
-      unknown = result.find { |c| c.value == "Unknown" }
-
-      expect(unknown).not_to be_nil
-      expect(unknown.iso_code).to be_nil
+  describe "#lookup_items.countries" do
+    it "raises CRM::UnsupportedResourceError" do
+      expect { adapter.lookup_items.countries }.to raise_error(CRM::UnsupportedResourceError)
     end
   end
 

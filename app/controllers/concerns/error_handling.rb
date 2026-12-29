@@ -29,6 +29,10 @@ module ErrorHandling
       render_error_objects(exception.errors, :bad_request)
     end
 
+    rescue_from CRM::UnsupportedResourceError do |exception|
+      render_errors([ exception.message ], :not_implemented)
+    end
+
     rescue_from CRM::Adapters::GetIntoTeachingLegacy::Resource::UnauthorizedError,
                 CRM::Adapters::GetIntoTeaching::Resource::UnauthorizedError do |exception|
       render_errors([ exception.message ], :unauthorized)

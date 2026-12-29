@@ -4,8 +4,8 @@ RSpec.describe CRM::Resources::PickListItems::ContactCreationChannel::SourcesRes
   subject(:resource) { described_class.new }
 
   describe "#all" do
-    it "raises NotImplementedError" do
-      expect { resource.all }.to raise_error(NotImplementedError)
+    it "raises CRM::UnsupportedResourceError" do
+      expect { resource.all }.to raise_error(CRM::UnsupportedResourceError)
     end
   end
 end

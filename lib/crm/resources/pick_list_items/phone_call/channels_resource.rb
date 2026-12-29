@@ -5,7 +5,7 @@ module CRM
         class ChannelsResource
           # @return [Array<CRM::Resources::PickListItems::PhoneCall::ChannelResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

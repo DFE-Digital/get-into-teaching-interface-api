@@ -5,7 +5,7 @@ module CRM
         class AccessibilityItemsResource
           # @return [Array<CRM::Resources::PickListItems::TeachingEvent::AccessibilityItemResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end

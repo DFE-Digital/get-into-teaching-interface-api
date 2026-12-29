@@ -5,7 +5,7 @@ module CRM
         class PreferredEducationPhasesResource
           # @return [Array<CRM::Resources::PickListItems::Candidate::PreferredEducationPhaseResource]
           def all(*)
-            raise NotImplementedError
+            raise CRM::UnsupportedResourceError
           end
         end
       end
