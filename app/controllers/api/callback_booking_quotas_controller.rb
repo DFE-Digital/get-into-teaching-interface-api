@@ -1,6 +1,6 @@
 class API::CallbackBookingQuotasController < API::ApplicationController
   def index
-    data = Rails.cache.fetch(**cache_options.to_h) do
+    data = Rails.cache.fetch(endpoint_cache_key, **cache_options.to_h) do
       crm_client.callback_booking_quotas.all(**search_params)
     end
     render json: data
