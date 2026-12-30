@@ -4,7 +4,7 @@ class API::SchoolsExperience::CandidatesController < API::ApplicationController
   end
 
   def show
-    data = Rails.cache.fetch(**cache_options.to_h) do
+    data = Rails.cache.fetch(endpoint_cache_key, **cache_options.to_h) do
       crm_client.schools_experience.find(params[:id])
     end
     render json: data

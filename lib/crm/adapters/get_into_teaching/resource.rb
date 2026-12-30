@@ -91,16 +91,20 @@ module CRM
         end
 
         def build_error_object(response)
-          begin
-            JSON.parse(response.body)["errors"].map do |key, value|
-              ErrorObjects.new(
-                attribute: key,
-                message: value[0],
-              )
-            end
-          rescue JSON::ParserError
-            [ ErrorObjects.new(message: response.body) ]
+          body = response.body
+          body = JSON.parse(body) if body.is_a?(String)
+          errors = body.is_a?(Hash) ? body["errors"] : nil
+
+          return [ ErrorObjects.new(message: response.body.to_s) ] unless errors.is_a?(Hash)
+
+          errors.map do |key, value|
+            ErrorObjects.new(
+              attribute: key,
+              message: Array(value).first,
+            )
           end
+        rescue JSON::ParserError
+          [ ErrorObjects.new(message: response.body.to_s) ]
         end
       end
     end

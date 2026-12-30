@@ -1,6 +1,6 @@
 class API::PrivacyPolicies::LatestController < API::ApplicationController
   def show
-    data = Rails.cache.fetch(**cache_options.to_h) do
+    data = Rails.cache.fetch(endpoint_cache_key, **cache_options.to_h) do
       crm_client.privacy_policies.find("latest")
     end
     render json: data
