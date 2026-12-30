@@ -5,7 +5,14 @@ module CRM
         include CRM::UnsupportedResource
 
         class Error < StandardError; end
-        class NotFoundError < StandardError; end
+        class NotFoundError < StandardError
+          attr_reader :errors
+
+          def initialize(message = nil, errors: nil)
+            super(message)
+            @errors = errors
+          end
+        end
         class UnauthorizedError < StandardError; end
         class Forbidden < StandardError; end
         class BadRequestError < StandardError
@@ -72,7 +79,10 @@ module CRM
           when 422
             raise Error, "Your request was well-formed but contained invalid data. #{response.body["errors"]}"
           when 404
-            raise NotFoundError, "No results were found for your request. #{response.body["error"]}"
+            raise NotFoundError.new(
+              "No results were found for your request. #{response.body["error"]}",
+              errors: (response.body["errors"].presence if response.body.is_a?(Hash)),
+            )
           when 500
             raise Error, "We were unable to perform the request due to server-side problems. #{response.body["error"]}"
           when 503

@@ -1,6 +1,6 @@
 openapi: 3.0.1
 info:
-  title: API V1
+  title: API V1 (legacy adapter)
   version: v1
 tags:
 - name: Callback Booking Quotas

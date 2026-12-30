@@ -13,15 +13,19 @@ module ErrorHandling
     end
 
     rescue_from CRM::Adapters::GetIntoTeachingLegacy::Resource::NotFoundError,
-                CRM::Adapters::GetIntoTeaching::Resource::NotFoundError do
-      resource_name = not_found_resource_name
-      render json: {
-        error: {
-          message: I18n.t("api.errors.not_found", resource: resource_name.singularize.humanize.downcase, id: not_found_id),
-          resource: resource_name,
-          id: not_found_id,
-        },
-      }, status: :not_found
+                CRM::Adapters::GetIntoTeaching::Resource::NotFoundError do |exception|
+      if exception.respond_to?(:errors) && exception.errors.present?
+        render json: { errors: exception.errors }, status: :not_found
+      else
+        resource_name = not_found_resource_name
+        render json: {
+          error: {
+            message: I18n.t("api.errors.not_found", resource: resource_name.singularize.humanize.downcase, id: not_found_id),
+            resource: resource_name,
+            id: not_found_id,
+          },
+        }, status: :not_found
+      end
     end
 
     rescue_from CRM::Adapters::GetIntoTeachingLegacy::Resource::BadRequestError,
