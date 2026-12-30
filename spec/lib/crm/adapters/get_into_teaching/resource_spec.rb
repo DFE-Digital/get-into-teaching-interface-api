@@ -46,6 +46,25 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resource do
         expect { concrete_resource.handle_response(response) }
           .to raise_error(described_class::NotFoundError, /No results were found/)
       end
+
+      context "when the body contains errors" do
+        let(:errors) { [ { "error" => "NotFound", "message" => "Candidate with a@b.com not found" } ] }
+        let(:response) { double(status: 404, body: { "errors" => errors }) }
+
+        it "exposes the upstream errors" do
+          expect { concrete_resource.handle_response(response) }
+            .to raise_error(described_class::NotFoundError) { |e| expect(e.errors).to eq(errors) }
+        end
+      end
+
+      context "when the body is not JSON" do
+        let(:response) { double(status: 404, body: "Not Found: no errors here") }
+
+        it "does not expose any errors" do
+          expect { concrete_resource.handle_response(response) }
+            .to raise_error(described_class::NotFoundError) { |e| expect(e.errors).to be_nil }
+        end
+      end
     end
 
     context "when status is 422" do

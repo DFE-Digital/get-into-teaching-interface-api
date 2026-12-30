@@ -62,6 +62,8 @@ Rails.application.routes.draw do
       resources :access_tokens, only: :create
     end
 
+    get "candidates", to: "candidates#show", as: :candidate
+
     resources :callback_booking_quotas, only: :index
     namespace :lookup_items do
       resources :countries, only: :index

@@ -16,6 +16,21 @@ RSpec.describe CRM::Client do
     end
   end
 
+  describe "#candidates" do
+    context "with an injected adapter" do
+      let(:adapter) { double }
+      let(:candidates_resource) { double }
+
+      before { allow(adapter).to receive(:candidates).and_return(candidates_resource) }
+
+      it "delegates to the injected adapter" do
+        result = described_class.new(adapter: adapter).candidates
+
+        expect(result).to eq(candidates_resource)
+      end
+    end
+  end
+
   describe "#pick_list_items" do
     context "with an injected adapter" do
       let(:adapter) { double }

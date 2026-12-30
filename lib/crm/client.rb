@@ -8,6 +8,10 @@ module CRM
       @adapter.lookup_items
     end
 
+    def candidates
+      @adapter.candidates
+    end
+
     def pick_list_items
       @adapter.pick_list_items
     end
