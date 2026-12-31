@@ -1101,6 +1101,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/regions":
@@ -1121,6 +1123,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/registration_channels":
@@ -1128,6 +1132,9 @@ paths:
       tags:
       - Pick List Items
       summary: Retrieves the list of teaching event registration channels.
+      description: |-
+        `dfe_channelcreation` exists on several CRM entities; this returns the
+        option set for teaching event registrations only.
       operationId: GetTeachingEventRegistrationChannels
       responses:
         200:
@@ -1141,6 +1148,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/statuses":
@@ -1161,6 +1170,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/types":
@@ -1181,6 +1192,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/privacy_policies/latest":
