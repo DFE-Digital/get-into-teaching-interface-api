@@ -8,7 +8,7 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resources::PickListItems::Candida
 
   describe "#all" do
     before do
-      stub_request(:get, "#{base_url}/api/pick_list_items/candidate/assignment_status")
+      stub_request(:get, "#{base_url}/api/pick_list_items/candidate/assignment_statuses")
         .to_return(
           status: 200,
           body: [
@@ -32,7 +32,7 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resources::PickListItems::Candida
 
     context "when the API returns an error" do
       before do
-        stub_request(:get, "#{base_url}/api/pick_list_items/candidate/assignment_status")
+        stub_request(:get, "#{base_url}/api/pick_list_items/candidate/assignment_statuses")
           .to_return(status: 401, body: { "error" => "Unauthorized" }.to_json,
                      headers: { "Content-Type" => "application/json" })
       end

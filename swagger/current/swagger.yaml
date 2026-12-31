@@ -453,6 +453,33 @@ paths:
                   additionalProperties: false
         501:
           $ref: "#/components/responses/NotImplemented"
+  "/api/operations/crm_diagnostics":
+    get:
+      tags:
+      - Operations
+      summary: Reports the state of the CRM connection.
+      description: |-
+        Shows which CRM URL and client the CRM API is using, whether it is logged in,
+        its last error, and the result of a WhoAmI call.
+
+        Only available when the CRM API runs in Development; otherwise it returns 404.
+        Fields are only present when they apply: `mode` when the CRM API is not
+        configured (stub mode), the connection fields when it is, and `error`,
+        `message` and `inner` when the connection check fails.
+      operationId: GetCRMDiagnostics
+      responses:
+        200:
+          description: successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CRMDiagnostics"
+        401:
+          $ref: "#/components/responses/Unauthorized"
+        404:
+          description: not found - diagnostics are only available in Development
+        501:
+          $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/adviser_eligibilities":
     get:
       tags:
@@ -471,6 +498,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/adviser_requirements":
@@ -491,6 +520,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/assignment_statuses":
@@ -511,6 +542,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/channels":
@@ -531,6 +564,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/citizenships":
@@ -551,6 +586,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/consideration_journey_stages":
@@ -571,6 +608,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/event_subscription_channels":
@@ -591,6 +630,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/gcse_statuses":
@@ -611,6 +652,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/has_qualified_teacher_statuses":
@@ -631,6 +674,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/initial_teacher_training_years":
@@ -651,6 +696,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/locations":
@@ -671,6 +718,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/mailing_list_subscription_channels":
@@ -691,6 +740,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/preferred_education_phases":
@@ -711,6 +762,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/retake_gcse_statuses":
@@ -731,6 +784,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/situations":
@@ -751,6 +806,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/teacher_training_adviser_subscription_channels":
@@ -771,6 +828,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/types":
@@ -791,6 +850,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/visa_statuses":
@@ -811,6 +872,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/activities":
@@ -831,6 +894,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/services":
@@ -851,6 +916,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/sources":
@@ -871,6 +938,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/past_teaching_position/education_phases":
@@ -891,6 +960,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/phone_call/channels":
@@ -898,6 +969,9 @@ paths:
       tags:
       - Pick List Items
       summary: Retrieves the list of phone call channels.
+      description: |-
+        `dfe_channelcreation` exists on several CRM entities; this returns the
+        option set for phone calls only.
       operationId: GetPhoneCallChannels
       responses:
         200:
@@ -911,6 +985,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/degree_statuses":
@@ -918,6 +994,9 @@ paths:
       tags:
       - Pick List Items
       summary: Retrieves the list of qualification degree statuses.
+      description: |-
+        Retired values 222750001 (Final year), 222750002 (Second year) and
+        222750003 (First year) are filtered out. 222750006 replaces them.
       operationId: GetQualificationDegreeStatuses
       responses:
         200:
@@ -931,6 +1010,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/types":
@@ -951,6 +1032,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/uk_degree_grades":
@@ -958,6 +1041,9 @@ paths:
       tags:
       - Pick List Items
       summary: Retrieves the list of qualification UK degree grades.
+      description: |-
+        Returns every grade configured in the CRM. Any narrowing for a specific
+        business process, such as TTA sign-up, is applied by the consuming application.
       operationId: GetQualificationUkDegreeGrades
       responses:
         200:
@@ -971,6 +1057,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/service_subscription/types":
@@ -991,6 +1079,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/accessibility_items":
@@ -1011,6 +1101,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/regions":
@@ -1031,6 +1123,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/registration_channels":
@@ -1038,6 +1132,9 @@ paths:
       tags:
       - Pick List Items
       summary: Retrieves the list of teaching event registration channels.
+      description: |-
+        `dfe_channelcreation` exists on several CRM entities; this returns the
+        option set for teaching event registrations only.
       operationId: GetTeachingEventRegistrationChannels
       responses:
         200:
@@ -1051,6 +1148,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/statuses":
@@ -1071,6 +1170,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/types":
@@ -1091,6 +1192,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/privacy_policies/latest":
@@ -1098,6 +1201,7 @@ paths:
       tags:
       - Privacy Policies
       summary: Retrieves the latest privacy policy.
+      description: Returns the newest privacy policy of type Web (222750001).
       operationId: GetLatestPrivacyPolicy
       responses:
         200:
@@ -1108,6 +1212,16 @@ paths:
                 $ref: "#/components/schemas/PrivacyPolicy"
         401:
           $ref: "#/components/responses/Unauthorized"
+        404:
+          description: not found
+          content:
+            application/json:
+              example:
+                errors:
+                - error: NotFound
+                  message: "No privacy policy found"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/privacy_policies/{id}":
@@ -1123,6 +1237,7 @@ paths:
         description: The id of the privacy policy.
         schema:
           type: string
+          format: uuid
       responses:
         200:
           description: successful
@@ -1132,6 +1247,16 @@ paths:
                 $ref: "#/components/schemas/PrivacyPolicy"
         401:
           $ref: "#/components/responses/Unauthorized"
+        404:
+          description: not found
+          content:
+            application/json:
+              example:
+                errors:
+                - error: NotFound
+                  message: "Privacy policy 123e4567-e89b-12d3-a456-426614174000 not found"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/schools_experience/candidates":
@@ -2539,6 +2664,103 @@ components:
           example:
             preferred_teaching_subject_id: "dfe_PreferredTeachingSubjectId"
 
+    CRMDiagnostics:
+      type: object
+      properties:
+        configured:
+          type: boolean
+          description: Whether the CRM connection is configured.
+          example: true
+        url:
+          type: string
+          nullable: true
+          description: The configured CRM URL.
+          example: "https://example.crm11.dynamics.com"
+        client_id:
+          type: string
+          nullable: true
+          description: The configured client ID.
+          example: "00000000-0000-0000-0000-000000000000"
+        client_secret_length:
+          type: integer
+          format: int32
+          description: Length of the configured client secret (the secret itself is never returned).
+          example: 40
+        using_connection_string:
+          type: boolean
+          description: Whether a connection string is used instead of URL and client credentials.
+          example: false
+        mode:
+          type: string
+          description: Present only when the CRM connection is not configured.
+          example: "stub"
+        is_ready:
+          type: boolean
+          description: Whether the CRM client is logged in.
+          example: true
+        last_error:
+          type: string
+          nullable: true
+          description: The CRM client's last error.
+          example: ""
+        last_exception:
+          type: string
+          nullable: true
+          description: The message of the CRM client's last exception.
+          example: null
+        connected_org_unique_name:
+          type: string
+          nullable: true
+          example: "org12345"
+        connected_org_friendly_name:
+          type: string
+          nullable: true
+          example: "Get Into Teaching"
+        connected_org_version:
+          type: string
+          nullable: true
+          example: "9.2.25012.00179"
+        connected_org_uri:
+          type: string
+          nullable: true
+          example: "https://example.crm11.dynamics.com/"
+        who_am_i:
+          type: object
+          nullable: true
+          description: Result of a WhoAmI call against the CRM.
+          properties:
+            user_id:
+              type: string
+              format: uuid
+              example: "11111111-1111-1111-1111-111111111111"
+            business_unit_id:
+              type: string
+              format: uuid
+              example: "22222222-2222-2222-2222-222222222222"
+            organization_id:
+              type: string
+              format: uuid
+              example: "33333333-3333-3333-3333-333333333333"
+        error:
+          type: string
+          description: Present only when the connection check fails. The exception type.
+          example: "InvalidOperationException"
+        message:
+          type: string
+          description: Present only when the connection check fails. The exception message.
+          example: "Login failed"
+        inner:
+          type: string
+          nullable: true
+          description: Present only when the connection check fails. The inner exception message.
+          example: null
+      required:
+      - configured
+      - url
+      - client_id
+      - client_secret_length
+      - using_connection_string
+
     HealthCheckResponse:
       type: object
       properties:
@@ -2618,6 +2840,14 @@ components:
             errors:
             - error: Unauthorized
               message: Please provide a valid authentication token
+    ServiceUnavailable:
+      description: service unavailable - the CRM API could not be reached or returned an error
+      content:
+        application/json:
+          example:
+            errors:
+            - error: ServiceUnavailable
+              message: The upstream service is currently unavailable. Please try again later.
     NotImplemented:
       description: not implemented - the active CRM adapter does not support this resource
       content:

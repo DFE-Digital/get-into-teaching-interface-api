@@ -30,6 +30,7 @@ Rails.application.routes.draw do
 
     namespace :operations do
       get "health_check"
+      get "crm_diagnostics"
     end
 
     resources :teaching_events, only: [ :create, :show ] do
