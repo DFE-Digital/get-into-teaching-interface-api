@@ -7,6 +7,11 @@ module CRM
             get_request("/api/operations/crm_health_check")
             {}
           end
+
+          def crm_diagnostics
+            response = get_request("/api/operations/crm_diagnostics")
+            response_to_type(response, type: CRM::Resources::Operations::CRMDiagnosticsResource)
+          end
         end
       end
     end
