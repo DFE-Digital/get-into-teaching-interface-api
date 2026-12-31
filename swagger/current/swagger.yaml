@@ -498,6 +498,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/adviser_requirements":
@@ -518,6 +520,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/assignment_statuses":
@@ -538,6 +542,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/channels":
@@ -558,6 +564,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/citizenships":
@@ -578,6 +586,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/consideration_journey_stages":
@@ -598,6 +608,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/event_subscription_channels":
@@ -618,6 +630,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/gcse_statuses":
@@ -638,6 +652,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/has_qualified_teacher_statuses":
@@ -658,6 +674,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/initial_teacher_training_years":
@@ -678,6 +696,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/locations":
@@ -698,6 +718,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/mailing_list_subscription_channels":
@@ -718,6 +740,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/preferred_education_phases":
@@ -738,6 +762,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/retake_gcse_statuses":
@@ -758,6 +784,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/situations":
@@ -778,6 +806,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/teacher_training_adviser_subscription_channels":
@@ -798,6 +828,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/types":
@@ -818,6 +850,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/candidate/visa_statuses":
@@ -838,6 +872,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/activities":
@@ -2742,6 +2778,14 @@ components:
             errors:
             - error: Unauthorized
               message: Please provide a valid authentication token
+    ServiceUnavailable:
+      description: service unavailable - the CRM API could not be reached or returned an error
+      content:
+        application/json:
+          example:
+            errors:
+            - error: ServiceUnavailable
+              message: The upstream service is currently unavailable. Please try again later.
     NotImplemented:
       description: not implemented - the active CRM adapter does not support this resource
       content:
