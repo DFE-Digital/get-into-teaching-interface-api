@@ -8,7 +8,7 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resources::PickListItems::Qualifi
 
   describe "#all" do
     before do
-      stub_request(:get, "#{base_url}/api/pick_list_items/qualification/degree_status")
+      stub_request(:get, "#{base_url}/api/pick_list_items/qualification/degree_statuses")
         .to_return(
           status: 200,
           body: [
@@ -32,7 +32,7 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resources::PickListItems::Qualifi
 
     context "when the API returns an error" do
       before do
-        stub_request(:get, "#{base_url}/api/pick_list_items/qualification/degree_status")
+        stub_request(:get, "#{base_url}/api/pick_list_items/qualification/degree_statuses")
           .to_return(status: 401, body: { "error" => "Unauthorized" }.to_json,
                      headers: { "Content-Type" => "application/json" })
       end

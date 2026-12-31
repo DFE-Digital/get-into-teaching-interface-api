@@ -981,6 +981,9 @@ paths:
       tags:
       - Pick List Items
       summary: Retrieves the list of qualification degree statuses.
+      description: |-
+        Retired values 222750001 (Final year), 222750002 (Second year) and
+        222750003 (First year) are filtered out. 222750006 replaces them.
       operationId: GetQualificationDegreeStatuses
       responses:
         200:
@@ -994,6 +997,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/types":
@@ -1014,6 +1019,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/uk_degree_grades":
@@ -1021,6 +1028,9 @@ paths:
       tags:
       - Pick List Items
       summary: Retrieves the list of qualification UK degree grades.
+      description: |-
+        Returns every grade configured in the CRM. Any narrowing for a specific
+        business process, such as TTA sign-up, is applied by the consuming application.
       operationId: GetQualificationUkDegreeGrades
       responses:
         200:
@@ -1034,6 +1044,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/service_subscription/types":
