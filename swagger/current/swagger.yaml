@@ -132,6 +132,85 @@ paths:
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/get_into_teaching/callbacks":
+    get:
+      tags:
+      - Get into Teaching
+      summary: Finds an existing candidate to pre-populate a callback booking.
+      description: |
+        Looks up an existing candidate and returns their details so a callback
+        booking form can be pre-populated.
+      operationId: FindGetIntoTeachingCallbackCandidate
+      parameters:
+      - name: email
+        in: query
+        description: Candidate email address.
+        required: true
+        schema:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        example: "johndoe@example.com"
+      - name: date_of_birth
+        in: query
+        description: Candidate date of birth (YYYY-MM-DD).
+        required: true
+        schema:
+          type: string
+          format: date-time
+        example: "2000-01-01"
+      - name: first_name
+        in: query
+        description: Candidate first name.
+        schema:
+          type: string
+          minLength: 0
+          maxLength: 100
+        example: "John"
+      - name: last_name
+        in: query
+        description: Candidate last name.
+        schema:
+          type: string
+          minLength: 0
+          maxLength: 100
+        example: "Doe"
+      - name: reference
+        in: query
+        description: Optional reference value used by the calling application.
+        schema:
+          type: string
+          minLength: 0
+          maxLength: 100
+        example: "ABC123"
+      responses:
+        200:
+          description: successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetIntoTeachingCallback"
+        400:
+          description: bad request
+          content:
+            application/json:
+              example:
+                errors:
+                - error: BadRequest
+                  message: "dateOfBirth is required."
+                  attribute: "date_of_birth"
+        401:
+          $ref: "#/components/responses/Unauthorized"
+        404:
+          description: not found
+          content:
+            application/json:
+              example:
+                errors:
+                - error: NotFound
+                  message: "Candidate not found"
+        501:
+          $ref: "#/components/responses/NotImplemented"
     post:
       tags:
       - Get into Teaching
@@ -195,48 +274,6 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         501:
           $ref: "#/components/responses/NotImplemented"
-  "/api/get_into_teaching/candidates/exchange_access_token/{accessToken}":
-    post:
-      tags:
-      - Get into Teaching
-      summary: Exchange an access token for a full candidate sign-up.
-      description: Exchanges an access token for a candidate's details to pre-populate a sign-up form.
-      operationId: ExchangeAccessTokenForGetIntoTeachingCallback
-      parameters:
-      - name: accessToken
-        in: path
-        required: true
-        description: The access token to exchange.
-        schema:
-          type: string
-      requestBody:
-        description: Candidate details to exchange.
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ExistingCandidateRequest"
-      responses:
-        200:
-          description: successful
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/GetIntoTeachingCallback"
-        400:
-          description: bad request
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                errors:
-                - error: "BadRequest"
-                  message: "Email can't be blank"
-        401:
-          $ref: "#/components/responses/Unauthorized"
-        501:
-          $ref: "#/components/responses/NotImplemented"
   "/api/lookup_items/degree_countries":
     get:
       tags:
@@ -277,6 +314,85 @@ paths:
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/mailing_list/members":
+    get:
+      tags:
+      - Mailing List
+      summary: Finds an existing candidate to pre-populate a mailing list sign-up.
+      description: |
+        Looks up an existing candidate and returns their details so a mailing list
+        sign-up form can be pre-populated. Only a subset of fields is populated from
+        the CRM; the rest are returned as null or false.
+      operationId: FindMailingListMember
+      parameters:
+      - name: email
+        in: query
+        description: Candidate email address.
+        required: true
+        schema:
+          type: string
+          format: email
+          minLength: 0
+          maxLength: 100
+        example: "johndoe@example.com"
+      - name: date_of_birth
+        in: query
+        description: Candidate date of birth (YYYY-MM-DD).
+        schema:
+          type: string
+          format: date-time
+        example: "2000-01-01"
+      - name: first_name
+        in: query
+        description: Candidate first name.
+        schema:
+          type: string
+          minLength: 0
+          maxLength: 100
+        example: "John"
+      - name: last_name
+        in: query
+        description: Candidate last name.
+        schema:
+          type: string
+          minLength: 0
+          maxLength: 100
+        example: "Doe"
+      - name: reference
+        in: query
+        description: Optional reference value used by the calling application.
+        schema:
+          type: string
+          minLength: 0
+          maxLength: 100
+        example: "ABC123"
+      responses:
+        200:
+          description: successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MailingListMember"
+        400:
+          description: bad request
+          content:
+            application/json:
+              example:
+                errors:
+                - error: BadRequest
+                  message: "email is required."
+                  attribute: "email"
+        401:
+          $ref: "#/components/responses/Unauthorized"
+        404:
+          description: not found
+          content:
+            application/json:
+              example:
+                errors:
+                - error: NotFound
+                  message: "Candidate not found"
+        501:
+          $ref: "#/components/responses/NotImplemented"
     post:
       tags:
       - Mailing List
@@ -311,47 +427,6 @@ paths:
                   message: "Email can't be blank"
         401:
           $ref: "#/components/responses/Unauthorized"
-        501:
-          $ref: "#/components/responses/NotImplemented"
-  "/api/mailing_list/members/exchange_access_token/{accessToken}":
-    post:
-      tags:
-      - Mailing List
-      summary: Exchange an access token for a mailing list member sign-up.
-      operationId: ExchangeAccessTokenForMailingListAddMember
-      parameters:
-      - name: accessToken
-        in: path
-        required: true
-        description: The access token to exchange.
-        schema:
-          type: string
-      requestBody:
-        description: Candidate details to exchange.
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ExistingCandidateRequest"
-      responses:
-        200:
-          description: successful
-          content:
-            application/json:
-              schema:
-                type: object
-        400:
-          description: bad request
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                errors:
-                - error: BadRequest
-                  message: "Email can't be blank"
-        401:
-           $ref: "#/components/responses/Unauthorized"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/operations/health_check":
@@ -2185,6 +2260,118 @@ components:
       - accepted_policy_id
       - consideration_journey_stage_id
       - preferred_teaching_subject_id
+
+    MailingListMember:
+      type: object
+      properties:
+        candidate_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: "d85a2f0b-290f-4931-98e2-e7d817ac38f3"
+        qualification_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: "13da3277-c8ba-4b64-a79e-b0a3960c26be"
+        preferred_teaching_subject_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: "b02655a1-2afa-e811-a981-000d3a276620"
+        accepted_policy_id:
+          type: string
+          format: uuid
+          nullable: true
+          example: null
+        consideration_journey_stage_id:
+          type: integer
+          format: int32
+          nullable: true
+          example: 222750000
+        email:
+          type: string
+          example: "johndoe@example.com"
+        first_name:
+          type: string
+          nullable: true
+          example: "John"
+        last_name:
+          type: string
+          nullable: true
+          example: "Doe"
+        address_postcode:
+          type: string
+          nullable: true
+          example: "BN1 1AA"
+        graduation_year:
+          type: integer
+          format: int32
+          nullable: true
+          example: null
+        degree_status_id:
+          type: integer
+          format: int32
+          nullable: true
+          example: 222750000
+        welcome_guide_variant:
+          type: string
+          nullable: true
+          example: null
+        situation:
+          type: integer
+          format: int32
+          nullable: true
+          example: 222750000
+        citizenship:
+          type: integer
+          format: int32
+          nullable: true
+          example: null
+        visa_status:
+          type: integer
+          format: int32
+          nullable: true
+          example: null
+        location:
+          type: integer
+          format: int32
+          nullable: true
+          example: null
+        channel_id:
+          type: integer
+          format: int32
+          nullable: true
+          example: null
+        creation_channel_source_id:
+          type: integer
+          format: int32
+          nullable: true
+          example: null
+        creation_channel_service_id:
+          type: integer
+          format: int32
+          nullable: true
+          example: null
+        creation_channel_activity_id:
+          type: integer
+          format: int32
+          nullable: true
+          example: null
+        already_subscribed_to_events:
+          type: boolean
+          example: false
+        already_subscribed_to_mailing_list:
+          type: boolean
+          example: true
+        already_subscribed_to_teacher_training_adviser:
+          type: boolean
+          example: false
+      required:
+      - email
+      - already_subscribed_to_events
+      - already_subscribed_to_mailing_list
+      - already_subscribed_to_teacher_training_adviser
 
     ExistingCandidateRequest:
       type: object

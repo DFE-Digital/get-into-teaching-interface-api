@@ -23,6 +23,41 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resource do
       end
     end
 
+    context "when status is 400 with an errors array" do
+      let(:response) do
+        double(
+          status: 400,
+          body: {
+            "errors" => [
+              { "error" => "DateOfBirth", "message" => "dateOfBirth is required." },
+              { "error" => "BadRequest", "message" => "ids is required." },
+            ],
+          },
+        )
+      end
+
+      it "maps each error to a readable error object" do
+        expect { concrete_resource.handle_response(response) }
+          .to raise_error(described_class::BadRequestError) { |error|
+            expect(error.errors).to eq([
+              described_class::ErrorObjects.new(attribute: "date_of_birth", message: "dateOfBirth is required."),
+              described_class::ErrorObjects.new(attribute: "body", message: "ids is required."),
+            ])
+          }
+      end
+    end
+
+    context "when status is 400 with an unexpected body" do
+      let(:response) { double(status: 400, body: "Something went wrong") }
+
+      it "falls back to the raw body" do
+        expect { concrete_resource.handle_response(response) }
+          .to raise_error(described_class::BadRequestError) { |error|
+            expect(error.errors).to eq([ described_class::ErrorObjects.new(message: "Something went wrong") ])
+          }
+      end
+    end
+
     {
       401 => { class: described_class::UnauthorizedError, message: "You did not supply valid authentication credentials" },
       403 => { class: described_class::Forbidden, message: "You are not allowed to perform that action" },

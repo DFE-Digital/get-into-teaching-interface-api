@@ -105,13 +105,24 @@ module CRM
           body = JSON.parse(body) if body.is_a?(String)
           errors = body.is_a?(Hash) ? body["errors"] : nil
 
-          return [ ErrorObjects.new(message: response.body.to_s) ] unless errors.is_a?(Hash)
-
-          errors.map do |key, value|
-            ErrorObjects.new(
-              attribute: key,
-              message: Array(value).first,
-            )
+          case errors
+          when Array
+            errors.map do |error|
+              key = error["error"].to_s
+              ErrorObjects.new(
+                attribute: key.blank? || key == "BadRequest" ? "body" : key.underscore,
+                message: error["message"],
+              )
+            end
+          when Hash
+            errors.map do |key, value|
+              ErrorObjects.new(
+                attribute: key,
+                message: Array(value).first,
+              )
+            end
+          else
+            [ ErrorObjects.new(message: response.body.to_s) ]
           end
         rescue JSON::ParserError
           [ ErrorObjects.new(message: response.body.to_s) ]

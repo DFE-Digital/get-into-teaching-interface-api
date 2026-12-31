@@ -8,9 +8,9 @@ module CRM
             response_to_type(response, type: CRM::Resources::TeacherTrainingAdviser::DegreeResource)
           end
 
-          def exchange_access_token(token, body)
-            response = post_request("/api/mailing_list/members/exchange_access_token/#{token}", body:)
-            response_to_type(response, type: CRM::Resources::MailingList::CandidateResource)
+          def find_member(**params)
+            response = get_request("/api/mailing_list/members", params:)
+            response_to_type(response, type: CRM::Resources::MailingList::MemberResource)
           end
         end
       end
