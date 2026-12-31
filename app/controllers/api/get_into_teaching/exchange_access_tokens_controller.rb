@@ -1,17 +1,21 @@
 class API::GetIntoTeaching::ExchangeAccessTokensController < API::ApplicationController
   def create
-    exchange = GetIntoTeaching::ExchangeAccessToken.new(
-      client: crm_client,
-      request_params:
-    )
-
-    if response = exchange.call
-      render status: 200, json: response
+    if Feature.new_integration_active?
+      render_errors([ "Client #{} does not implement this resource" ], :not_implemented)
     else
-      messages = exchange.errors.map do |error|
-        "#{error.attribute} #{error.message}"
+      exchange = GetIntoTeaching::ExchangeAccessToken.new(
+        client: crm_client,
+        request_params:
+      )
+
+      if response = exchange.call
+        render status: 200, json: response
+      else
+        messages = exchange.errors.map do |error|
+          "#{error.attribute} #{error.message}"
+        end
+        render_errors(messages, :bad_request)
       end
-      render_errors(messages, :bad_request)
     end
   end
 

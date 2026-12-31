@@ -82,4 +82,22 @@ RSpec.describe "POST /api/mailing_list/members/exchange_access_token", type: :re
       expect(response).to have_http_status(:service_unavailable)
     end
   end
+
+  describe "when the current adapter is active" do
+    before do
+      create(:feature, :active)
+      allow(CRM::AccessToken).to receive(:fetch).and_return("crm-token")
+      allow(CRM::Client).to receive(:new).and_call_original
+    end
+
+    it "returns 501 Not Implemented" do
+      post(api_mailing_list_exchange_access_token_path(access_token: "123456"),
+           params: valid_attributes, headers:, as: :json)
+      expect(response).to have_http_status(:not_implemented)
+      expect(response.parsed_body["errors"]).to contain_exactly(
+        "error" => "NotImplemented",
+        "message" => "CRM::Adapters::GetIntoTeaching::Resources::MailingListResource does not support #exchange_access_token",
+      )
+    end
+  end
 end

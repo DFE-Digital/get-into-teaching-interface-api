@@ -20,6 +20,7 @@ Rails.application.routes.draw do
 
     namespace :mailing_list do
       resources :members, only: :create
+      get "members", to: "members#show", as: :show_members
       post(
         "members/exchange_access_token/:access_token",
         to: "exchange_access_tokens#create",
@@ -37,6 +38,7 @@ Rails.application.routes.draw do
 
     namespace :get_into_teaching do
       resources :callbacks, only: :create
+      get "callbacks", to: "callbacks#show", as: :show_callbacks
       resources :matchbacks, only: :create
       post(
         "candidates/exchange_access_token/:access_token",
