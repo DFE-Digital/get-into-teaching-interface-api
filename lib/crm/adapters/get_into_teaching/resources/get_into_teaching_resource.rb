@@ -12,11 +12,6 @@ module CRM
             response_to_type(response, type: CRM::Resources::GetIntoTeaching::CandidateResource)
           end
 
-          def exchange_access_token(token, body)
-            response = post_request("/api/get_into_teaching/callbacks/exchange_access_token/#{token}", body:)
-            response_to_type(response, type: CRM::Resources::GetIntoTeaching::CandidateResource)
-          end
-
           def find_candidate(**params)
             response = get_request("/api/get_into_teaching/callbacks", params:)
             response_to_type(response, type: CRM::Resources::GetIntoTeaching::CandidateResource)

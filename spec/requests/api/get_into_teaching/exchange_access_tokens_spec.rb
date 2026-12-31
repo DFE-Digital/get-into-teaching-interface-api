@@ -66,4 +66,19 @@ RSpec.describe "POST /api/get_into_teaching/candidates/exchange_access_token", t
       expect(response.parsed_body).to have_key("errors")
     end
   end
+
+  describe "when the current adapter is active" do
+    before do
+      create(:feature, :active)
+      allow(CRM::AccessToken).to receive(:fetch).and_return("crm-token")
+      allow(CRM::Client).to receive(:new).and_call_original
+    end
+
+    it "returns 501 Not Implemented" do
+      post(api_get_into_teaching_exchange_access_token_path(access_token: "123456"),
+           params: valid_attributes, headers:, as: :json)
+      expect(response).to have_http_status(:not_implemented)
+      expect(response.parsed_body["errors"].first).to include("error" => "NotImplemented")
+    end
+  end
 end

@@ -47,22 +47,9 @@ RSpec.describe CRM::Adapters::GetIntoTeaching::Resources::GetIntoTeachingResourc
     end
   end
 
-  describe "#exchange_access_token", vcr: { cassette_name: "CRM_Adapters_GetIntoTeaching_Client/get_into_teaching/exchange_access_token" } do
-    let(:token) { "abc123" }
-    let(:body) do
-      {
-        email: "johndoe@example.com",
-        first_name: "John",
-        last_name: "Doe",
-        date_of_birth: "1990-01-01",
-      }
-    end
-
-    it "returns a CandidateResource" do
-      result = resource.exchange_access_token(token, body)
-      expect(result).to be_a(CRM::Resources::GetIntoTeaching::CandidateResource)
-      expect(result.candidate_id).to be_present
-      expect(result.email).to be_present
+  describe "#exchange_access_token" do
+    it "raises CRM::UnsupportedResourceError" do
+      expect { resource.exchange_access_token("abc123", {}) }.to raise_error(CRM::UnsupportedResourceError)
     end
   end
 
