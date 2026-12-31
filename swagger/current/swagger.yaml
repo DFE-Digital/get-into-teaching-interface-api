@@ -1201,6 +1201,7 @@ paths:
       tags:
       - Privacy Policies
       summary: Retrieves the latest privacy policy.
+      description: Returns the newest privacy policy of type Web (222750001).
       operationId: GetLatestPrivacyPolicy
       responses:
         200:
@@ -1211,6 +1212,16 @@ paths:
                 $ref: "#/components/schemas/PrivacyPolicy"
         401:
           $ref: "#/components/responses/Unauthorized"
+        404:
+          description: not found
+          content:
+            application/json:
+              example:
+                errors:
+                - error: NotFound
+                  message: "No privacy policy found"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/privacy_policies/{id}":
@@ -1226,6 +1237,7 @@ paths:
         description: The id of the privacy policy.
         schema:
           type: string
+          format: uuid
       responses:
         200:
           description: successful
@@ -1235,6 +1247,16 @@ paths:
                 $ref: "#/components/schemas/PrivacyPolicy"
         401:
           $ref: "#/components/responses/Unauthorized"
+        404:
+          description: not found
+          content:
+            application/json:
+              example:
+                errors:
+                - error: NotFound
+                  message: "Privacy policy 123e4567-e89b-12d3-a456-426614174000 not found"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/schools_experience/candidates":
