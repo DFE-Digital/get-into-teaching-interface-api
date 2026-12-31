@@ -894,6 +894,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/services":
@@ -914,6 +916,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/contact_creation_channel/sources":
@@ -934,6 +938,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/past_teaching_position/education_phases":
@@ -954,6 +960,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/phone_call/channels":
@@ -961,6 +969,9 @@ paths:
       tags:
       - Pick List Items
       summary: Retrieves the list of phone call channels.
+      description: |-
+        `dfe_channelcreation` exists on several CRM entities; this returns the
+        option set for phone calls only.
       operationId: GetPhoneCallChannels
       responses:
         200:
@@ -974,6 +985,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/qualification/degree_statuses":
@@ -1066,6 +1079,8 @@ paths:
 
         401:
           $ref: "#/components/responses/Unauthorized"
+        503:
+          $ref: "#/components/responses/ServiceUnavailable"
         501:
           $ref: "#/components/responses/NotImplemented"
   "/api/pick_list_items/teaching_event/accessibility_items":
